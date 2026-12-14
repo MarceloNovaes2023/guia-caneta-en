@@ -104,7 +104,9 @@ html{font-size:19px}
 body{line-height:1.65}
 .brand{font-size:1.12rem}
 nav a{font-size:1rem;padding:12px 4px}
-.lang button{padding:10px 22px;min-height:50px;font-size:1.05rem}
+.lang button{padding:10px 20px;min-height:52px;font-size:1.05rem;display:inline-flex;align-items:center;gap:9px}
+.flag{width:32px;height:22px;flex:none;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.4);display:block}
+.countryStrip{display:inline-flex;align-items:center;gap:11px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:9px 18px 9px 12px;font-weight:800;font-size:1.05rem;margin:0 0 20px}
 .cta{padding:15px 26px;font-size:1.08rem;min-height:56px}
 .badge{font-size:1rem;padding:10px 18px}
 .lead{font-size:1.28rem}
@@ -147,7 +149,7 @@ footer{font-size:1rem}
 .storeCard p{margin-top:8px}
 @media(max-width:700px){.customGrid{grid-template-columns:1fr}.foodGrid{grid-template-columns:1fr}}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}.meals{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr 1fr}.planner{grid-template-columns:repeat(5,1fr)}nav{display:none}}
-@media(max-width:520px){.meals{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.planner{grid-template-columns:repeat(3,1fr)}.hbar{gap:8px}.brand{font-size:.95rem}}
+@media(max-width:520px){.meals{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.planner{grid-template-columns:repeat(3,1fr)}.hbar{gap:8px}.brand{font-size:.95rem}#brandSpan{display:none}.lang button{padding:8px 13px;font-size:.98rem;gap:7px}.flag{width:27px;height:19px}.countryStrip{font-size:.98rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -159,9 +161,9 @@ footer{font-size:1rem}
     <a href="#diets" data-t="navDiets"></a><a href="#workout" data-t="navWorkout"></a>
     <a href="#sweets" data-t="navSweets"></a><a href="#planner" data-t="navPlanner"></a>
   </nav>
-  <div class="lang" role="group" aria-label="Language / Idioma">
-    <button id="btnEn" class="on" onclick="setLang('en')">EN</button>
-    <button id="btnPt" onclick="setLang('pt')">PT</button>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="btnPt" onclick="setLang('pt')" aria-label="Português (Brasil)" title="Português (Brasil)"><svg class="flag" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#009739"/><polygon points="15,2.4 27.2,10.5 15,18.6 2.8,10.5" fill="#fedd00"/><circle cx="15" cy="10.5" r="4.3" fill="#012169"/><path d="M11 9.1 Q15 12.1 19 11.3" stroke="#fff" stroke-width="1.1" fill="none"/></svg>Português</button>
+    <button id="btnEn" class="on" onclick="setLang('en')" aria-label="English (United States)" title="English (United States)"><svg class="flag" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.62"/><rect y="3.23" width="30" height="1.62"/><rect y="6.46" width="30" height="1.62"/><rect y="9.69" width="30" height="1.62"/><rect y="12.92" width="30" height="1.62"/><rect y="16.15" width="30" height="1.62"/><rect y="19.38" width="30" height="1.62"/></g><rect width="13" height="11.3" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.2" cy="2" r=".75"/><circle cx="5.2" cy="2" r=".75"/><circle cx="8.2" cy="2" r=".75"/><circle cx="11.2" cy="2" r=".75"/><circle cx="3.7" cy="4.6" r=".75"/><circle cx="6.7" cy="4.6" r=".75"/><circle cx="9.7" cy="4.6" r=".75"/><circle cx="2.2" cy="7.2" r=".75"/><circle cx="5.2" cy="7.2" r=".75"/><circle cx="8.2" cy="7.2" r=".75"/><circle cx="11.2" cy="7.2" r=".75"/><circle cx="3.7" cy="9.7" r=".75"/><circle cx="6.7" cy="9.7" r=".75"/><circle cx="9.7" cy="9.7" r=".75"/></g></svg>English</button>
   </div>
   <a class="cta" href="#pricing" data-t="navCta"></a>
 </div></header>
@@ -325,6 +327,7 @@ footer{font-size:1rem}
 
   <section id="pricing">
     <h2 data-t="pricingH"></h2><p class="sub" data-t="pricingSub"></p>
+    <p class="countryStrip" id="priceCountry"></p>
     <div class="grid3" id="priceGrid"></div>
     <p class="note mt" id="priceNote"></p>
   </section>
@@ -656,10 +659,10 @@ var mode="home", woIdx=-1, woTimerInt=null, woSec=40;
 var PLAN_TASKS={en:["Protein at breakfast","Strength workout","Greens at lunch + dinner","8 glasses of water","7h+ sleep","Progress photo","Plan the week"],pt:["Proteína no café","Treino de força","Folhas no almoço + jantar","8 copos de água","Dormir 7h+","Foto de progresso","Planejar a semana"]};
 var planDone={}, cupsOn=0;
 var PLANS={
-en:[{name:"Essential",amt:"US$ 12.90",hot:false,items:["Full interactive guide EN + PT","Protein calculator + 146-food day builder (calories + protein)","7-day menu (traditional & vegan)","Home workout plan"],cta:"Get Essential",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
+en:[{name:"Essential",amt:"US$ 12.90",hot:false,items:["Full interactive guide — English + Português","Protein calculator + 146-food day builder (calories + protein)","7-day menu (traditional & vegan)","Home workout plan"],cta:"Get Essential",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Complete",amt:"US$ 17.90",hot:true,items:["Everything in Essential","Calisthenics + full gym plan","All 8 diets + organic guide","Farmers-market finder","30-day planner + water & sleep"],cta:"Get Complete",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Bundle — take all 3",amt:"US$ 24.90",hot:false,items:["Everything in Complete","Bonus: nausea-day survival kit","Bonus: shopping lists by budget","Bonus: after-the-pen maintenance plan"],cta:"Get the Bundle",href:"https://pay.cakto.com.br/z2zob2e_1466443"}],
-pt:[{name:"Essencial",amt:"R$ 29,90",hot:false,items:["Guia interativo completo PT + EN","Calculadora de proteína + monte seu dia com 146 alimentos (calorias + proteína)","Cardápio de 7 dias (tradicional e vegano)","Treino em casa"],cta:"Quero o Essencial",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
+pt:[{name:"Essencial",amt:"R$ 29,90",hot:false,items:["Guia interativo completo — português + inglês","Calculadora de proteína + monte seu dia com 146 alimentos (calorias + proteína)","Cardápio de 7 dias (tradicional e vegano)","Treino em casa"],cta:"Quero o Essencial",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Completo",amt:"R$ 39,90",hot:true,items:["Tudo do Essencial","Calistenia + ficha completa de academia","As 8 dietas + guia orgânico","Busca de feiras orgânicas","Plano de 30 dias + água e sono"],cta:"Quero o Completo",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Combo — leva os 3",amt:"R$ 59,90",hot:false,items:["Tudo do Completo","Bônus: kit sobrevivência dia de enjoo","Bônus: listas de compras por orçamento","Bônus: plano manutenção pós-caneta"],cta:"Quero o Combo",href:"https://pay.cakto.com.br/z2zob2e_1466443"}]};
 var FAQ={
@@ -706,6 +709,7 @@ function $(id){return document.getElementById(id)}
 function goalMin(){return Math.round($("weight").value*1.6)}
 function setLang(l){lang=l;document.documentElement.lang=(l==="pt"?"pt-BR":"en");
 $("btnEn").classList.toggle("on",l==="en");$("btnPt").classList.toggle("on",l==="pt");
+$("btnEn").setAttribute("aria-pressed",l==="en");$("btnPt").setAttribute("aria-pressed",l==="pt");
 document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(T[l][k])el.textContent=T[l][k]});
 $("h1").innerHTML=T[l].h1;
 $("brandSpan").textContent=l==="pt"?"· Sem Perder Músculo":"· Keep Your Muscle";
@@ -809,7 +813,10 @@ function calcSleep(){var s=$("sleepStart").value,e=$("sleepEnd").value;if(!s||!e
 var a=s.split(":"),b=e.split(":"),mins=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);if(mins<=0)mins+=1440;
 var h=(mins/60).toFixed(1).replace(".",lang==="pt"?",":".");
 $("sleepTxt").textContent=(lang==="en"?"You sleep about ":"Você dorme cerca de ")+h+"h"+(mins>=420?(lang==="en"?" — great for muscle repair 😴":" — ótimo para recuperar o músculo 😴"):(lang==="en"?" — aim for 7h+ to protect muscle and control hunger.":" — tente 7h+ para proteger o músculo e controlar a fome."));}
-function renderPricing(){$("priceGrid").innerHTML=PLANS[lang].map(function(p){
+var FLAG_BR='<svg class="flag" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#009739"/><polygon points="15,2.4 27.2,10.5 15,18.6 2.8,10.5" fill="#fedd00"/><circle cx="15" cy="10.5" r="4.3" fill="#012169"/><path d="M11 9.1 Q15 12.1 19 11.3" stroke="#fff" stroke-width="1.1" fill="none"/></svg>';
+var FLAG_US='<svg class="flag" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.62"/><rect y="3.23" width="30" height="1.62"/><rect y="6.46" width="30" height="1.62"/><rect y="9.69" width="30" height="1.62"/><rect y="12.92" width="30" height="1.62"/><rect y="16.15" width="30" height="1.62"/><rect y="19.38" width="30" height="1.62"/></g><rect width="13" height="11.3" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.2" cy="2" r=".75"/><circle cx="5.2" cy="2" r=".75"/><circle cx="8.2" cy="2" r=".75"/><circle cx="11.2" cy="2" r=".75"/><circle cx="3.7" cy="4.6" r=".75"/><circle cx="6.7" cy="4.6" r=".75"/><circle cx="9.7" cy="4.6" r=".75"/><circle cx="2.2" cy="7.2" r=".75"/><circle cx="5.2" cy="7.2" r=".75"/><circle cx="8.2" cy="7.2" r=".75"/><circle cx="11.2" cy="7.2" r=".75"/><circle cx="3.7" cy="9.7" r=".75"/><circle cx="6.7" cy="9.7" r=".75"/><circle cx="9.7" cy="9.7" r=".75"/></g></svg>';
+function renderPricing(){$("priceCountry").innerHTML=lang==="pt"?FLAG_BR+"<span>Brasil · Português · preços em reais (R$)</span>":FLAG_US+"<span>USA &amp; abroad · English · prices in US dollars (US$)</span>";
+$("priceGrid").innerHTML=PLANS[lang].map(function(p){
 return '<div class="card price'+(p.hot?" hot":"")+'">'+(p.hot?'<span class="pop">'+(lang==="en"?"MOST CHOSEN":"MAIS ESCOLHIDO")+"</span>":"")
 +"<h3>"+p.name+'</h3><div class="amt">'+p.amt+"</div><ul>"+p.items.map(function(i){return "<li>"+i+"</li>"}).join("")
 +'</ul><a class="cta '+(p.hot?"lime":"")+'" style="width:100%" href="'+p.href+'" target="_blank" rel="noopener">'+p.cta+"</a></div>"}).join("");
