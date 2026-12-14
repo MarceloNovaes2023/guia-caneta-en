@@ -98,6 +98,54 @@ details p{color:var(--mut)}
 footer{padding:34px 0 54px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .mt{margin-top:18px}
+
+/* Larger, highly visible type and touch targets */
+html{font-size:19px}
+body{line-height:1.65}
+.brand{font-size:1.12rem}
+nav a{font-size:1rem;padding:12px 4px}
+.lang button{padding:10px 22px;min-height:50px;font-size:1.05rem}
+.cta{padding:15px 26px;font-size:1.08rem;min-height:56px}
+.badge{font-size:1rem;padding:10px 18px}
+.lead{font-size:1.28rem}
+.chip{font-size:1rem;padding:10px 16px}
+h2{font-size:clamp(1.85rem,4.5vw,2.6rem)}
+.sub{font-size:1.12rem}
+.card{padding:26px}
+.card h3{font-size:1.32rem}
+.card p{font-size:1.08rem}
+label{font-size:1.1rem}
+input[type=text],input[type=search],input[type=time],input[type=number],select{min-height:58px;font-size:1.08rem;padding:13px 16px}
+input[type=range]{height:44px}
+.stat b{font-size:2rem}
+.stat span{font-size:1rem}
+.tab{padding:14px 22px;font-size:1.06rem;min-height:54px}
+.meal b{font-size:.95rem}
+.meal p{font-size:1.1rem}
+.market b{font-size:1.18rem}
+.exList li{font-size:1.08rem;padding:15px 2px}
+.day{font-size:1.02rem;padding:14px 4px;min-height:64px}
+.day small{font-size:.78rem}
+.cup{width:56px;height:62px;font-size:1.4rem}
+.price .amt{font-size:2.7rem}
+.price li{font-size:1.05rem;margin:9px 0}
+summary{font-size:1.14rem;padding:10px 0}
+details p{font-size:1.06rem}
+.note{font-size:1.02rem}
+.warn{font-size:1.08rem}
+footer{font-size:1rem}
+.foodGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.food{border-radius:16px;padding:15px 17px;min-height:72px;font-size:1.07rem;text-align:left;line-height:1.35;width:100%}
+.food small{display:block;margin-top:4px;font-size:.98rem}
+.selRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:1.05rem}
+.selRow .grow{flex:1;min-width:160px}
+.qtyBtn{width:50px;height:50px;border-radius:12px;border:2px solid var(--lime2);background:#031812;color:var(--lime);font-size:1.4rem;font-weight:900;cursor:pointer}
+.qtyNum{font-weight:900;font-size:1.15rem;min-width:2ch;text-align:center}
+.customGrid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end}
+.ageList{margin:12px 0 0;padding-left:24px;color:var(--mut);font-size:1.1rem}
+.ageList li{margin:10px 0}
+.storeCard p{margin-top:8px}
+@media(max-width:700px){.customGrid{grid-template-columns:1fr}.foodGrid{grid-template-columns:1fr}}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}.meals{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr 1fr}.planner{grid-template-columns:repeat(5,1fr)}nav{display:none}}
 @media(max-width:520px){.meals{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.planner{grid-template-columns:repeat(3,1fr)}.hbar{gap:8px}.brand{font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -107,9 +155,9 @@ footer{padding:34px 0 54px;border-top:1px solid var(--line);color:var(--mut);fon
 <header><div class="wrap hbar">
   <div class="brand">GLP-1 <span>· Keep Your Muscle</span></div>
   <nav>
-    <a href="#calc" data-t="navCalc"></a><a href="#menu" data-t="navMenu"></a>
+    <a href="#calc" data-t="navCalc"></a><a href="#women" data-t="navWomen"></a><a href="#build" data-t="navBuild"></a><a href="#menu" data-t="navMenu"></a>
     <a href="#diets" data-t="navDiets"></a><a href="#workout" data-t="navWorkout"></a>
-    <a href="#planner" data-t="navPlanner"></a>
+    <a href="#sweets" data-t="navSweets"></a><a href="#planner" data-t="navPlanner"></a>
   </nav>
   <div class="lang" role="group" aria-label="Language / Idioma">
     <button id="btnEn" class="on" onclick="setLang('en')">EN</button>
@@ -141,6 +189,14 @@ footer{padding:34px 0 54px;border-top:1px solid var(--line);color:var(--mut);fon
     </div>
   </section>
 
+
+  <section id="women">
+    <h2 data-t="womenH"></h2><p class="sub" data-t="womenSub"></p>
+    <div class="tabs" id="ageTabs"></div>
+    <div class="card good"><h3 id="ageTitle"></h3><ul class="ageList" id="ageList"></ul></div>
+    <p class="note mt" data-t="womenNote"></p>
+  </section>
+
   <section id="calc">
     <h2 data-t="calcH"></h2><p class="sub" data-t="calcSub"></p>
     <div class="card">
@@ -157,13 +213,34 @@ footer{padding:34px 0 54px;border-top:1px solid var(--line);color:var(--mut);fon
 
   <section id="build">
     <h2 data-t="buildH"></h2><p class="sub" data-t="buildSub"></p>
-    <div class="foods" id="foods"></div>
+    <p><strong id="foodCount" style="color:var(--lime);font-size:1.15rem"></strong></p>
+    <input type="search" id="foodSearch" oninput="renderFoods()">
+    <div class="tabs mt" id="foodCats"></div>
+    <div class="foodGrid" id="foods"></div>
+    <div class="stats">
+      <div class="stat"><b id="totalProtein">0g</b><span data-t="totalProteinLbl"></span></div>
+      <div class="stat"><b id="totalKcal">0</b><span data-t="totalKcalLbl"></span></div>
+      <div class="stat"><b id="totalPct">0%</b><span data-t="goalPctLbl"></span></div>
+    </div>
     <div class="bar"><i id="barFill"></i></div>
     <div class="row" style="justify-content:space-between">
-      <strong id="totalTxt"></strong>
+      <strong id="totalTxt" style="font-size:1.12rem"></strong>
       <button class="tab" onclick="clearFoods()" data-t="clearBtn"></button>
     </div>
     <p class="note" id="feedback"></p>
+    <h3 class="mt" style="font-size:1.35rem" data-t="selectedH"></h3>
+    <div id="selectedList"></div>
+    <div class="card mt">
+      <h3 data-t="customH"></h3><p data-t="customP"></p>
+      <div class="customGrid mt">
+        <div><label for="customName" data-t="customNameLbl"></label><input type="text" id="customName"></div>
+        <div><label for="customProtein" data-t="customProteinLbl"></label><input type="number" id="customProtein" min="0" step="1" inputmode="numeric"></div>
+        <div><label for="customKcal" data-t="customKcalLbl"></label><input type="number" id="customKcal" min="0" step="1" inputmode="numeric"></div>
+        <button class="cta lime" onclick="addCustomFood()" data-t="addCustomBtn"></button>
+      </div>
+      <p class="note" id="customMsg"></p>
+    </div>
+    <p class="note mt" data-t="foodNote"></p>
   </section>
 
   <section id="menu">
@@ -192,6 +269,14 @@ footer{padding:34px 0 54px;border-top:1px solid var(--line);color:var(--mut);fon
     <input type="search" id="marketSearch" oninput="renderMarkets()">
     <p class="note" id="marketCount"></p>
     <div class="grid2" id="marketGrid"></div>
+  </section>
+
+
+  <section id="sweets">
+    <h2 data-t="sweetsH"></h2><p class="sub" data-t="sweetsSub"></p>
+    <div class="row"><button class="cta lime" onclick="goSweets()" data-t="sweetsBtn"></button></div>
+    <div class="grid3 mt" id="sweetGrid"></div>
+    <p class="note mt" data-t="sweetsNote"></p>
   </section>
 
   <section id="workout">
@@ -258,19 +343,32 @@ footer{padding:34px 0 54px;border-top:1px solid var(--line);color:var(--mut);fon
 var lang = "en";
 var T = {
 en:{
-navCalc:"Your goal",navMenu:"7-day menu",navDiets:"Diets",navWorkout:"Workout",navPlanner:"30 days",navCta:"Get the guide",
+navCalc:"Your goal",navWomen:"Women 40+",navBuild:"Build your day",navSweets:"Vegan sweets",navMenu:"7-day menu",navDiets:"Diets",navWorkout:"Workout",navPlanner:"30 days",navCta:"Get the guide",
 badge:"💉 On a GLP-1 pen (Ozempic, Mounjaro, Wegovy…)?",
 h1:'The pen kills your appetite. <span class="c">You don\'t have to</span> lose <span class="u">muscle</span> with it.',
-lead:"Eating a little of everything, your body loses fat and muscle — and that is where the soft look and the rebound weight come from. This interactive guide shows you, step by step, how to protect your muscle with affordable food — traditional or vegan, greens and salad every day — and strength training at home, with calisthenics, or at the gym.",
+lead:"Eating a little of everything, your body loses fat and muscle — and that is where the soft look and the rebound weight come from. This interactive guide shows you, step by step, how to protect your muscle with affordable food — traditional or vegan, greens and salad every day — and strength training at home, with calisthenics, or at the gym — with extra care for women 40+, 50+ and 60+.",
 heroCta1:"Find my protein goal",heroCta2:"See plans & prices",
-chips:["✓ Protein calculator","✓ 7-day menu","✓ Home · Calisthenics · Gym","✓ 30-day planner","✓ EN + PT"],
+chips:["✓ Women 40+ · 50+ · 60+","✓ 146 foods: calories + protein","✓ Protein calculator","✓ 7-day menu","✓ Vegan sweets & stores","✓ Home · Calisthenics · Gym","✓ EN + PT"],
 pathsH:"Two paths, two results",pathsSub:"The medication does the same job either way. What changes the result is what you eat and whether you train for strength.",
 badH:"😟 Pen only, eating almost nothing",badP:"Up to 1 in every 3–4 kg lost can be muscle. You get lighter, but weaker, softer, with a slower metabolism — and the weight comes back much faster when you stop.",
 goodH:"💪 Pen + protein + strength",goodP:"With enough protein every day and strength training 2–3× a week, most of the weight lost is fat. You keep your shape, your energy and your metabolism — and maintenance gets far easier.",
+womenH:"Women 40+, 50+ and 60+: you are included here",
+womenSub:"After 40, muscle and bone need more attention — and on a GLP-1 pen, eating too little makes that loss faster. Tap your age group:",
+womenNote:"Bone, vitamin D, B12, thyroid and kidney checks belong with your clinician — bring this plan to your appointment and adapt it together.",
+buildH:"2 · Build your day: 146 foods, calories and protein add up live",
+buildSub:"All the leaves, vegetables, legumes and vegan options — escarole, spinach, broccoli, sweet potato and much more. Search, tap what you like (swap arugula for escarole, your call!), adjust portions with + and −, and watch calories and protein add up as you build.",
+foodSearchPh:"Search food: escarole, broccoli, tofu, sweet potato…",
+totalProteinLbl:"protein in your day",totalKcalLbl:"calories (kcal) in your day",goalPctLbl:"of your minimum protein goal",
+selectedH:"Your day so far",customH:"➕ Add your own food",customP:"Didn't find it? Type the name, protein and calories from the label and add it to your day.",
+customNameLbl:"Food name",customProteinLbl:"Protein (g)",customKcalLbl:"Calories (kcal)",addCustomBtn:"Add food",
+foodNote:"Protein and calorie values are approximate averages for the portion shown. Labels vary by brand — when in doubt, trust the package label.",
+sweetsH:"🍰 Healthy vegan sweets — and where to buy them",
+sweetsSub:"Sweet tooth on the pen? The builder has 14 healthier vegan sweets (dates, banana, chia, cacao, açaí…). Here is where to find them, in Brazil and abroad:",
+sweetsBtn:"See the 14 vegan sweets in the builder",
+sweetsNote:"Store names are examples of chains and shop types — check the nearest unit's address, opening hours and stock before you go. Even healthy sweets have calories: add them in the builder so they count in your day.",
 calcH:"1 · Find your protein goal",calcSub:"Muscle protection on GLP-1 starts with protein: roughly 1.6–2.2 g per kg of your goal body weight, spread over 3–4 meals. Move the slider to your goal weight.",
 weightLbl:"Goal weight",pMinLbl:"minimum / day",pMaxLbl:"ideal / day",pMealLbl:"per meal (×4)",
 calcNote:"Example: goal weight 80 kg → 128–176 g of protein a day, about 32–44 g per meal. Start at the minimum and climb as your appetite allows.",
-buildH:"2 · Build your day and watch the goal fill up",buildSub:"Tap the foods you would actually eat today. The bar shows how close you get to your minimum protein goal.",
 clearBtn:"Clear",
 menuH:"3 · 7-day base menu",menuSub:"Pick traditional or vegan, then tap each day. Every day is built around protein first, greens daily, and small portions your stomach can handle on the pen.",
 nauseaH:"🤢 Nausea days, when nothing goes down?",nauseaP:"Go liquid and cold: protein shake, Greek yogurt, a smoothie with whey or soy protein. Small sips, stop before you feel full, and avoid fried and very fatty food that day. Protein in liquid form still counts.",
@@ -279,7 +377,7 @@ dietsH:"Diets of every kind: organic and conventional",dietsSub:"There is no sin
 orgH:"🥬 Organic without overpaying",orgP:"Buy organic where it matters most (leafy greens, strawberries, tomatoes), conventional for thick-skinned produce (banana, avocado, orange). Farmers markets near closing time and seasonal produce cut the bill hard.",
 vegH:"🌱 Vegan on the pen: can you protect muscle?",vegP:"Yes — with planning. Tofu, tempeh, lentils, chickpeas and soy protein at every meal, plus B12. The vegan menu above already hits the protein target without any animal product.",
 marketsH:"📍 Farmers markets & organic food near you",marketsSub:"Area guide by city, zone and neighborhood — São Paulo by zone, state capitals, countryside and coast in Brazil, plus major cities abroad. Type to filter, then check your local market days.",
-marketPh:"Search: Santana, Miami, London, litoral, zona sul…",
+marketPh:"Search: Santana, Santa Terezinha, Miami, London, litoral, zona sul…",
 workoutH:"4 · Strength 2–3× a week: home, calisthenics or gym",workoutSub:"Muscle only stays if you give it a reason. Pick your mode — water bottles at home, bodyweight calisthenics, or a full gym plan — and press start for the guided timer.",
 startBtn:"▶ Start guided workout",copyBtn:"Copy workout plan",doneBtn:"Done ✓ Next",stopBtn:"Stop",
 jointNote:"🦴 Joint care: warm up 3–5 minutes, keep movements slow and controlled, and stop if you feel sharp pain. Muscle burn is fine; joint pain is not.",
@@ -295,19 +393,32 @@ disclaimer:"Educational content only. It does not replace medical, nutrition or 
 footerTag:"Lose the fat. Keep the muscle."
 },
 pt:{
-navCalc:"Sua meta",navMenu:"Cardápio 7 dias",navDiets:"Dietas",navWorkout:"Treino",navPlanner:"30 dias",navCta:"Quero o guia",
+navCalc:"Sua meta",navWomen:"Mulheres 40+",navBuild:"Monte seu dia",navSweets:"Doces veganos",navMenu:"Cardápio 7 dias",navDiets:"Dietas",navWorkout:"Treino",navPlanner:"30 dias",navCta:"Quero o guia",
 badge:"💉 Usa caneta emagrecedora (GLP-1)?",
 h1:'A caneta tira a fome. <span class="c">Você não precisa</span> perder <span class="u">músculo</span> junto.',
-lead:"Comendo pouco de tudo, o corpo perde gordura e músculo — e é aí que vem o corpo mole e o peso que volta. Este guia interativo mostra, passo a passo, como proteger seu músculo com comida barata — tradicional ou vegana, com folhas e salada todo dia — e treino de força em casa, calistenia ou academia.",
+lead:"Comendo pouco de tudo, o corpo perde gordura e músculo — e é aí que vem o corpo mole e o peso que volta. Este guia interativo mostra, passo a passo, como proteger seu músculo com comida barata — tradicional ou vegana, com folhas e salada todo dia — e treino de força em casa, calistenia ou academia — com cuidado especial para mulheres 40+, 50+ e 60+.",
 heroCta1:"Descobrir minha meta",heroCta2:"Ver planos e preços",
-chips:["✓ Calculadora de proteína","✓ Cardápio de 7 dias","✓ Casa · Calistenia · Academia","✓ Planner de 30 dias","✓ PT + EN"],
+chips:["✓ Mulheres 40+ · 50+ · 60+","✓ 146 alimentos: calorias + proteína","✓ Calculadora de proteína","✓ Cardápio de 7 dias","✓ Doces veganos e lojas","✓ Casa · Calistenia · Academia","✓ PT + EN"],
 pathsH:"Dois caminhos, dois resultados",pathsSub:"O remédio faz o mesmo trabalho nos dois casos. O que muda o resultado é o que você come e se você treina força.",
 badH:"😟 Só a caneta, comendo quase nada",badP:"Até 1 em cada 3–4 kg perdidos pode ser músculo. Você fica mais leve, mas mais fraco, mais mole, com o metabolismo mais lento — e o peso volta muito mais rápido quando para.",
 goodH:"💪 Caneta + proteína + força",goodP:"Com proteína suficiente todo dia e treino de força 2–3× por semana, a maior parte do peso perdido é gordura. Você mantém a forma, a energia e o metabolismo — e manter o peso fica bem mais fácil.",
+womenH:"Mulheres 40+, 50+ e 60+: vocês estão incluídas aqui",
+womenSub:"Depois dos 40, músculo e osso pedem mais atenção — e com a caneta GLP-1, comer pouco demais acelera essa perda. Toque na sua faixa de idade:",
+womenNote:"Osso, vitamina D, B12, tireoide e rim se acompanham com seu médico — leve este plano na consulta e adaptem juntos.",
+buildH:"2 · Monte seu dia: 146 alimentos, calorias e proteína somando na hora",
+buildSub:"Todas as folhas, legumes, vegetais e opções veganas — escarola, espinafre, brócolis, batata-doce e muito mais. Busque, toque no que você gosta (troque a rúcula por escarola, você manda!), ajuste as porções com + e − e veja calorias e proteína somando conforme monta.",
+foodSearchPh:"Buscar alimento: escarola, brócolis, tofu, batata-doce…",
+totalProteinLbl:"proteína do seu dia",totalKcalLbl:"calorias (kcal) do seu dia",goalPctLbl:"da sua meta mínima de proteína",
+selectedH:"Seu dia até agora",customH:"➕ Adicione seu alimento",customP:"Não achou? Digite o nome, a proteína e as calorias do rótulo e adicione ao seu dia.",
+customNameLbl:"Nome do alimento",customProteinLbl:"Proteína (g)",customKcalLbl:"Calorias (kcal)",addCustomBtn:"Adicionar",
+foodNote:"Proteína e calorias são médias aproximadas da porção mostrada. O rótulo muda por marca — na dúvida, vale o rótulo da embalagem.",
+sweetsH:"🍰 Doces veganos saudáveis — e onde comprar",
+sweetsSub:"Vontade de doce com a caneta? O painel tem 14 doces veganos mais saudáveis (tâmara, banana, chia, cacau, açaí…). Veja onde encontrar, no Brasil e no exterior:",
+sweetsBtn:"Ver os 14 doces veganos no painel",
+sweetsNote:"Os nomes são exemplos de redes e tipos de loja — confira endereço, horário e estoque da unidade mais perto antes de ir. Mesmo doce saudável tem caloria: adicione no painel para contar no seu dia.",
 calcH:"1 · Descubra sua meta de proteína",calcSub:"Proteger o músculo com GLP-1 começa na proteína: cerca de 1,6–2,2 g por kg do seu peso-meta, divididos em 3–4 refeições. Arraste até o seu peso-meta.",
 weightLbl:"Peso-meta",pMinLbl:"mínimo / dia",pMaxLbl:"ideal / dia",pMealLbl:"por refeição (×4)",
 calcNote:"Exemplo: peso-meta 80 kg → 128–176 g de proteína por dia, cerca de 32–44 g por refeição. Comece pelo mínimo e suba conforme o apetite deixar.",
-buildH:"2 · Monte seu dia e veja a meta encher",buildSub:"Toque nos alimentos que você comeria hoje. A barra mostra o quanto você chega perto da sua meta mínima de proteína.",
 clearBtn:"Limpar",
 menuH:"3 · Cardápio base de 7 dias",menuSub:"Escolha tradicional ou vegano e toque em cada dia. Todo dia é montado com proteína primeiro, folhas todo dia e porções pequenas que seu estômago aguenta com a caneta.",
 nauseaH:"🤢 E nos dias de enjoo, quando nada desce?",nauseaP:"Vá de líquido e gelado: shake de proteína, iogurte grego, vitamina com whey ou proteína de soja. Goles pequenos, pare antes de encher e evite fritura e comida muito gordurosa nesse dia. Proteína líquida também conta.",
@@ -316,7 +427,7 @@ dietsH:"Dietas de todo tipo: orgânica e não orgânica",dietsSub:"Não existe u
 orgH:"🥬 Orgânico sem pagar caro",orgP:"Compre orgânico onde mais importa (folhas, morango, tomate) e comum nos de casca grossa (banana, abacate, laranja). Feira no fim do horário e produtos da estação derrubam a conta.",
 vegH:"🌱 Vegano com a caneta: dá pra proteger o músculo?",vegP:"Dá — com planejamento. Tofu, tempeh, lentilha, grão-de-bico e proteína de soja em toda refeição, mais B12. O cardápio vegano acima já bate a meta de proteína sem nenhum produto animal.",
 marketsH:"📍 Feiras orgânicas: capitais, interior, litoral e fora do Brasil",marketsSub:"Guia por cidade, zona e bairro — São Paulo por zona, capitais, interior e litoral, e também cidades grandes no exterior. Digite para filtrar e confira os dias de feira da sua região.",
-marketPh:"Buscar: Santana, Miami, Londres, litoral, zona sul…",
+marketPh:"Buscar: Santana, Santa Terezinha, Miami, Londres, litoral, zona sul…",
 workoutH:"4 · Força 2–3× por semana: casa, calistenia ou academia",workoutSub:"Músculo só fica se você der um motivo. Escolha o modo — garrafa de água em casa, calistenia com o peso do corpo ou ficha completa de academia — e aperte iniciar para o timer guiado.",
 startBtn:"▶ Iniciar treino guiado",copyBtn:"Copiar ficha de treino",doneBtn:"Feito ✓ Próximo",stopBtn:"Parar",
 jointNote:"🦴 Cuidado com as articulações: aqueça 3–5 minutos, movimentos lentos e controlados, e pare se sentir dor aguda. Queimação no músculo é normal; dor na articulação, não.",
@@ -332,14 +443,153 @@ disclaimer:"Conteúdo apenas educacional. Não substitui orientação médica, n
 footerTag:"Perca a gordura. Mantenha o músculo."
 }};
 var FOODS=[
-{en:"Chicken breast 100g",pt:"Frango grelhado 100g",p:31},{en:"2 eggs",pt:"2 ovos",p:12},
-{en:"Greek yogurt 170g",pt:"Iogurte grego 170g",p:17},{en:"Tuna can",pt:"Lata de atum",p:26},
-{en:"Whey scoop",pt:"Dose de whey",p:24},{en:"Tofu 150g",pt:"Tofu 150g",p:18},
-{en:"Lentils 1 cup",pt:"Lentilha 1 xícara",p:18},{en:"Cottage cheese 100g",pt:"Cottage 100g",p:11},
-{en:"Lean beef 100g",pt:"Carne magra 100g",p:26},{en:"Salmon 100g",pt:"Salmão 100g",p:25},
-{en:"Milk 250ml",pt:"Leite 250ml",p:8},{en:"Beans 1 cup",pt:"Feijão 1 xícara",p:15},
-{en:"Tempeh 100g",pt:"Tempeh 100g",p:19},{en:"Protein bar",pt:"Barra de proteína",p:20}];
-var selected={};
+{cat:"prot",en:"Chicken breast 100g",pt:"Frango grelhado (peito) 100g",p:31,k:165},
+{cat:"prot",en:"Turkey breast 100g",pt:"Peito de peru 100g",p:29,k:135},
+{cat:"prot",en:"Lean beef 100g",pt:"Carne magra 100g",p:26,k:180},
+{cat:"prot",en:"Pork loin 100g",pt:"Lombo de porco 100g",p:27,k:160},
+{cat:"prot",en:"Salmon 100g",pt:"Salmão 100g",p:25,k:208},
+{cat:"prot",en:"Tuna in water 100g",pt:"Atum em água 100g",p:26,k:116},
+{cat:"prot",en:"Sardines 100g",pt:"Sardinha 100g",p:25,k:208},
+{cat:"prot",en:"Tilapia / white fish 100g",pt:"Tilápia / peixe branco 100g",p:26,k:128},
+{cat:"prot",en:"Shrimp 100g",pt:"Camarão 100g",p:24,k:99},
+{cat:"prot",en:"2 eggs",pt:"2 ovos",p:12,k:140},
+{cat:"prot",en:"3 egg whites",pt:"3 claras de ovo",p:11,k:51},
+{cat:"prot",en:"Greek yogurt 170g",pt:"Iogurte grego 170g",p:17,k:100},
+{cat:"prot",en:"Cottage cheese 100g",pt:"Cottage 100g",p:11,k:98},
+{cat:"prot",en:"Milk 250ml",pt:"Leite 250ml",p:8,k:120},
+{cat:"prot",en:"Whey protein scoop",pt:"Dose de whey",p:24,k:120},
+{cat:"prot",en:"Fresh cheese (minas) 30g",pt:"Queijo minas frescal 30g",p:6,k:80},
+{cat:"prot",en:"Protein bar",pt:"Barra de proteína",p:20,k:200},
+{cat:"prot",en:"Kefir 200ml",pt:"Kefir 200ml",p:7,k:110},
+{cat:"vegan",en:"Tofu 150g",pt:"Tofu 150g",p:18,k:130},
+{cat:"vegan",en:"Tempeh 100g",pt:"Tempeh 100g",p:19,k:193},
+{cat:"vegan",en:"Edamame 1 cup",pt:"Edamame 1 xícara",p:17,k:188},
+{cat:"vegan",en:"Lentils, cooked 1 cup",pt:"Lentilha cozida 1 xícara",p:18,k:230},
+{cat:"vegan",en:"Chickpeas 1 cup",pt:"Grão-de-bico 1 xícara",p:15,k:269},
+{cat:"vegan",en:"Black beans 1 cup",pt:"Feijão preto 1 xícara",p:15,k:227},
+{cat:"vegan",en:"Pinto / carioca beans 1 cup",pt:"Feijão carioca 1 xícara",p:15,k:245},
+{cat:"vegan",en:"Soy protein isolate scoop",pt:"Proteína de soja isolada 1 dose",p:25,k:110},
+{cat:"vegan",en:"Textured soy protein, dry 50g",pt:"Proteína texturizada de soja seca 50g",p:25,k:170},
+{cat:"vegan",en:"Seitan 100g",pt:"Seitan 100g",p:25,k:143},
+{cat:"vegan",en:"Soy milk 250ml",pt:"Leite de soja 250ml",p:8,k:100},
+{cat:"vegan",en:"Soy yogurt 170g",pt:"Iogurte de soja 170g",p:7,k:110},
+{cat:"vegan",en:"Quinoa, cooked 1 cup",pt:"Quinoa cozida 1 xícara",p:8,k:222},
+{cat:"vegan",en:"Peanut butter 2 tbsp",pt:"Pasta de amendoim 2 colheres",p:8,k:190},
+{cat:"vegan",en:"Tahini 2 tbsp",pt:"Tahine 2 colheres",p:5,k:178},
+{cat:"vegan",en:"Hemp seeds 3 tbsp",pt:"Sementes de cânhamo 3 colheres",p:10,k:166},
+{cat:"vegan",en:"Pumpkin seeds 30g",pt:"Sementes de abóbora 30g",p:9,k:170},
+{cat:"vegan",en:"Vegan protein bar",pt:"Barra de proteína vegana",p:15,k:210},
+{cat:"leaves",en:"Arugula / rocket 2 cups",pt:"Rúcula 2 xícaras",p:1,k:10},
+{cat:"leaves",en:"Spinach 2 cups",pt:"Espinafre 2 xícaras",p:2,k:14},
+{cat:"leaves",en:"Escarole 2 cups",pt:"Escarola 2 xícaras",p:1,k:17},
+{cat:"leaves",en:"Romaine lettuce 2 cups",pt:"Alface romana 2 xícaras",p:2,k:16},
+{cat:"leaves",en:"Iceberg lettuce 2 cups",pt:"Alface americana 2 xícaras",p:1,k:14},
+{cat:"leaves",en:"Butter lettuce 2 cups",pt:"Alface lisa 2 xícaras",p:1,k:13},
+{cat:"leaves",en:"Kale 1 cup chopped",pt:"Couve kale 1 xícara",p:2,k:33},
+{cat:"leaves",en:"Collard greens 1 cup",pt:"Couve-manteiga 1 xícara",p:2,k:32},
+{cat:"leaves",en:"Swiss chard 1 cup",pt:"Acelga 1 xícara",p:2,k:19},
+{cat:"leaves",en:"Watercress 1 cup",pt:"Agrião 1 xícara",p:1,k:4},
+{cat:"leaves",en:"Endive 1 cup",pt:"Endívia 1 xícara",p:1,k:8},
+{cat:"leaves",en:"Radicchio 1 cup",pt:"Radicchio 1 xícara",p:1,k:9},
+{cat:"leaves",en:"Bok choy 1 cup",pt:"Bok choy (acelga chinesa) 1 xícara",p:2,k:13},
+{cat:"leaves",en:"Mustard greens 1 cup",pt:"Folha de mostarda 1 xícara",p:2,k:15},
+{cat:"leaves",en:"Dandelion greens 1 cup",pt:"Folhas de dente-de-leão 1 xícara",p:1,k:25},
+{cat:"leaves",en:"Parsley 1/2 cup",pt:"Salsinha 1/2 xícara",p:1,k:11},
+{cat:"leaves",en:"Cilantro 1/2 cup",pt:"Coentro 1/2 xícara",p:0,k:2},
+{cat:"leaves",en:"Basil 1/2 cup",pt:"Manjericão 1/2 xícara",p:1,k:3},
+{cat:"leaves",en:"Mint 1/2 cup",pt:"Hortelã 1/2 xícara",p:0,k:6},
+{cat:"leaves",en:"Green cabbage 1 cup",pt:"Repolho verde 1 xícara",p:1,k:22},
+{cat:"leaves",en:"Purple cabbage 1 cup",pt:"Repolho roxo 1 xícara",p:1,k:28},
+{cat:"leaves",en:"Beet greens 1 cup",pt:"Folhas de beterraba 1 xícara",p:2,k:8},
+{cat:"veg",en:"Broccoli 1 cup",pt:"Brócolis 1 xícara",p:3,k:55},
+{cat:"veg",en:"Cauliflower 1 cup",pt:"Couve-flor 1 xícara",p:2,k:27},
+{cat:"veg",en:"Carrot 1 medium",pt:"Cenoura 1 média",p:1,k:25},
+{cat:"veg",en:"Zucchini 1 cup",pt:"Abobrinha 1 xícara",p:2,k:20},
+{cat:"veg",en:"Eggplant 1 cup",pt:"Berinjela 1 xícara",p:1,k:20},
+{cat:"veg",en:"Bell pepper 1",pt:"Pimentão 1 unidade",p:1,k:31},
+{cat:"veg",en:"Tomato 1",pt:"Tomate 1 unidade",p:1,k:22},
+{cat:"veg",en:"Cherry tomatoes 1 cup",pt:"Tomate-cereja 1 xícara",p:1,k:27},
+{cat:"veg",en:"Cucumber 1/2",pt:"Pepino 1/2 unidade",p:1,k:8},
+{cat:"veg",en:"Onion 1/2 cup",pt:"Cebola 1/2 xícara",p:1,k:32},
+{cat:"veg",en:"Garlic 2 cloves",pt:"Alho 2 dentes",p:0,k:9},
+{cat:"veg",en:"Green beans 1 cup",pt:"Vagem 1 xícara",p:2,k:44},
+{cat:"veg",en:"Peas 1 cup",pt:"Ervilha 1 xícara",p:8,k:134},
+{cat:"veg",en:"Corn 1 cup",pt:"Milho 1 xícara",p:5,k:177},
+{cat:"veg",en:"Okra 1 cup",pt:"Quiabo 1 xícara",p:2,k:33},
+{cat:"veg",en:"Pumpkin 1 cup",pt:"Abóbora 1 xícara",p:2,k:49},
+{cat:"veg",en:"Kabocha squash 1 cup",pt:"Abóbora cabotiá 1 xícara",p:2,k:80},
+{cat:"veg",en:"Chayote 1 cup",pt:"Chuchu 1 xícara",p:1,k:19},
+{cat:"veg",en:"Beetroot 1 cup",pt:"Beterraba 1 xícara",p:2,k:58},
+{cat:"veg",en:"Radish 1 cup",pt:"Rabanete 1 xícara",p:1,k:19},
+{cat:"veg",en:"Celery 1 cup",pt:"Salsão / aipo 1 xícara",p:1,k:16},
+{cat:"veg",en:"Leek 1 cup",pt:"Alho-poró 1 xícara",p:1,k:54},
+{cat:"veg",en:"Asparagus 1 cup",pt:"Aspargos 1 xícara",p:3,k:27},
+{cat:"veg",en:"Brussels sprouts 1 cup",pt:"Couve-de-bruxelas 1 xícara",p:3,k:38},
+{cat:"veg",en:"Artichoke 1",pt:"Alcachofra 1 unidade",p:3,k:60},
+{cat:"veg",en:"Mushrooms 1 cup",pt:"Cogumelos 1 xícara",p:3,k:15},
+{cat:"veg",en:"Shiitake 1 cup",pt:"Shiitake 1 xícara",p:2,k:34},
+{cat:"veg",en:"Heart of palm 100g",pt:"Palmito 100g",p:2,k:28},
+{cat:"veg",en:"Scarlet eggplant (jiló) 100g",pt:"Jiló 100g",p:1,k:27},
+{cat:"veg",en:"West Indian gherkin (maxixe) 100g",pt:"Maxixe 100g",p:1,k:14},
+{cat:"fruit",en:"Apple 1",pt:"Maçã 1 unidade",p:1,k:95},
+{cat:"fruit",en:"Banana 1",pt:"Banana 1 unidade",p:1,k:105},
+{cat:"fruit",en:"Orange 1",pt:"Laranja 1 unidade",p:1,k:62},
+{cat:"fruit",en:"Papaya 1 cup",pt:"Mamão 1 xícara",p:1,k:62},
+{cat:"fruit",en:"Mango 1 cup",pt:"Manga 1 xícara",p:1,k:99},
+{cat:"fruit",en:"Pineapple 1 cup",pt:"Abacaxi 1 xícara",p:1,k:82},
+{cat:"fruit",en:"Strawberries 1 cup",pt:"Morango 1 xícara",p:1,k:49},
+{cat:"fruit",en:"Blueberries 1 cup",pt:"Mirtilo 1 xícara",p:1,k:84},
+{cat:"fruit",en:"Avocado 1/2",pt:"Abacate 1/2 unidade",p:2,k:120},
+{cat:"fruit",en:"Pear 1",pt:"Pera 1 unidade",p:1,k:101},
+{cat:"fruit",en:"Peach 1",pt:"Pêssego 1 unidade",p:1,k:58},
+{cat:"fruit",en:"Plum 1",pt:"Ameixa 1 unidade",p:1,k:30},
+{cat:"fruit",en:"Grapes 1 cup",pt:"Uva 1 xícara",p:1,k:104},
+{cat:"fruit",en:"Watermelon 1 cup",pt:"Melancia 1 xícara",p:1,k:46},
+{cat:"fruit",en:"Melon 1 cup",pt:"Melão 1 xícara",p:1,k:54},
+{cat:"fruit",en:"Kiwi 1",pt:"Kiwi 1 unidade",p:1,k:42},
+{cat:"fruit",en:"Passion fruit 2",pt:"Maracujá 2 unidades",p:2,k:34},
+{cat:"fruit",en:"Guava 1",pt:"Goiaba 1 unidade",p:2,k:68},
+{cat:"carbs",en:"Brown rice, cooked 1 cup",pt:"Arroz integral cozido 1 xícara",p:5,k:215},
+{cat:"carbs",en:"White rice, cooked 1 cup",pt:"Arroz branco cozido 1 xícara",p:4,k:205},
+{cat:"carbs",en:"Sweet potato 1 medium",pt:"Batata-doce 1 média",p:2,k:112},
+{cat:"carbs",en:"Potato 1 medium",pt:"Batata inglesa 1 média",p:4,k:161},
+{cat:"carbs",en:"Cassava / yuca 100g",pt:"Mandioca / aipim 100g",p:1,k:160},
+{cat:"carbs",en:"Yam 100g",pt:"Inhame 100g",p:2,k:118},
+{cat:"carbs",en:"Oats 40g",pt:"Aveia 40g",p:5,k:154},
+{cat:"carbs",en:"Whole wheat bread 2 slices",pt:"Pão integral 2 fatias",p:8,k:160},
+{cat:"carbs",en:"Tapioca starch 50g",pt:"Goma de tapioca 50g",p:0,k:130},
+{cat:"carbs",en:"Corn couscous 1 cup",pt:"Cuscuz de milho 1 xícara",p:3,k:176},
+{cat:"carbs",en:"Pasta, cooked 1 cup",pt:"Macarrão cozido 1 xícara",p:8,k:220},
+{cat:"carbs",en:"Whole wheat wrap 1",pt:"Wrap integral 1 unidade",p:5,k:130},
+{cat:"carbs",en:"Farofa 2 tbsp",pt:"Farofa 2 colheres",p:1,k:90},
+{cat:"carbs",en:"Granola 40g",pt:"Granola 40g",p:5,k:190},
+{cat:"carbs",en:"Popcorn, air-popped 3 cups",pt:"Pipoca sem manteiga 3 xícaras",p:3,k:93},
+{cat:"carbs",en:"Rice cakes 2",pt:"Bolacha de arroz 2 unidades",p:1,k:70},
+{cat:"fats",en:"Olive oil 1 tbsp",pt:"Azeite de oliva 1 colher",p:0,k:119},
+{cat:"fats",en:"Coconut oil 1 tbsp",pt:"Óleo de coco 1 colher",p:0,k:121},
+{cat:"fats",en:"Almonds 30g",pt:"Amêndoas 30g",p:6,k:172},
+{cat:"fats",en:"Walnuts 30g",pt:"Nozes 30g",p:4,k:196},
+{cat:"fats",en:"Cashews 30g",pt:"Castanha-de-caju 30g",p:5,k:165},
+{cat:"fats",en:"Brazil nuts 3",pt:"Castanha-do-pará 3 unidades",p:2,k:98},
+{cat:"fats",en:"Chia seeds 2 tbsp",pt:"Chia 2 colheres",p:5,k:138},
+{cat:"fats",en:"Ground flaxseed 2 tbsp",pt:"Linhaça moída 2 colheres",p:4,k:110},
+{cat:"fats",en:"Sunflower seeds 30g",pt:"Sementes de girassol 30g",p:6,k:175},
+{cat:"fats",en:"Sesame seeds 2 tbsp",pt:"Gergelim 2 colheres",p:3,k:104},
+{cat:"sweets",en:"Dates stuffed with peanut butter, 2",pt:"Tâmaras recheadas com pasta de amendoim, 2 un.",p:3,k:180},
+{cat:"sweets",en:"Banana oat cookies, 2",pt:"Cookies de banana e aveia, 2 un.",p:4,k:160},
+{cat:"sweets",en:"Chia pudding with coconut milk 1 cup",pt:"Pudim de chia com leite de coco 1 xícara",p:6,k:220},
+{cat:"sweets",en:"Avocado cacao mousse 1/2 cup",pt:"Mousse de abacate com cacau 1/2 xícara",p:3,k:180},
+{cat:"sweets",en:"Baked apple with cinnamon 1",pt:"Maçã assada com canela 1 un.",p:1,k:110},
+{cat:"sweets",en:"Frozen banana nice cream 1 cup",pt:"Sorvete de banana congelada 1 xícara",p:2,k:160},
+{cat:"sweets",en:"Vegan dark chocolate 70%, 20g",pt:"Chocolate amargo 70% vegano 20g",p:2,k:120},
+{cat:"sweets",en:"Date & nut energy balls, 2",pt:"Bolinhas energéticas de tâmara e castanhas, 2 un.",p:4,k:190},
+{cat:"sweets",en:"Mango coconut popsicle 1",pt:"Picolé de manga com coco 1 un.",p:1,k:90},
+{cat:"sweets",en:"Strawberry soy-yogurt parfait",pt:"Parfait de morango com iogurte de soja",p:7,k:170},
+{cat:"sweets",en:"Banana peanut-butter bites, 4",pt:"Bites de banana com pasta de amendoim, 4 un.",p:4,k:170},
+{cat:"sweets",en:"Pumpkin oat bar 1",pt:"Barrinha de aveia com abóbora 1 un.",p:5,k:180},
+{cat:"sweets",en:"Fig & walnut bites, 2",pt:"Bites de figo com nozes, 2 un.",p:2,k:150},
+{cat:"sweets",en:"Unsweetened açaí with banana 200g",pt:"Açaí sem açúcar com banana 200g",p:3,k:210}];
+var selected={};var foodCat="all";
 var MEAL_LBL={en:["Breakfast","Lunch","Snack","Dinner"],pt:["Café da manhã","Almoço","Lanche","Jantar"]};
 var MENU={
 trad:[
@@ -370,6 +620,8 @@ var DIETS=[
 {tags:["regular","vegan"],en:["Lactose-free & nausea-friendly","Cold, liquid and light options for sensitive days: shakes, soups, smoothies."],pt:["Sem lactose e leve pro enjoo","Opções geladas, líquidas e leves para dias sensíveis: shakes, sopas, vitaminas."]}];
 var dietFilter="all";
 var MARKETS=[
+["São Paulo · Santana (Zona Norte)","Santana — feiras livres, orgânicas e empórios naturais","Procure as feiras livres e orgânicas do bairro e empórios de produtos naturais/veganos (doces veganos, tofu, castanhas). Confira dia e endereço na lista de feiras da Prefeitura.","Look for the neighborhood street and organic markets plus natural/vegan stores (vegan sweets, tofu, nuts). Check day and address on the city market list."],
+["São Paulo · Santa Terezinha (Zona Norte)","Santa Terezinha, perto de Santana","Feiras de bairro e mercadinhos naturais da região: folhas frescas (escarola, espinafre, rúcula), legumes e opções veganas. Confira dia e endereço na lista de feiras da Prefeitura.","Neighborhood markets and natural-food shops: fresh leaves (escarole, spinach, arugula), vegetables and vegan options. Check day and address on the city market list."],
 ["São Paulo · Zona Norte","Santana, Tucuruvi, Casa Verde","Feiras livres e orgânicas de bairro aos fins de semana; hortifruti com selo orgânico.","Weekend street & organic markets; look for certified-organic produce stalls."],
 ["São Paulo · Zona Sul","Moema, Vila Mariana, Santo Amaro","Feiras orgânicas e mercados municipais; boa oferta de folhas e proteína.","Organic markets and municipal markets; great greens and protein selection."],
 ["São Paulo · Zona Leste","Tatuapé, Mooca, Itaquera","Feiras de bairro grandes e baratas; chegue cedo para folhas frescas.","Big, affordable neighborhood markets; arrive early for fresh greens."],
@@ -404,10 +656,10 @@ var mode="home", woIdx=-1, woTimerInt=null, woSec=40;
 var PLAN_TASKS={en:["Protein at breakfast","Strength workout","Greens at lunch + dinner","8 glasses of water","7h+ sleep","Progress photo","Plan the week"],pt:["Proteína no café","Treino de força","Folhas no almoço + jantar","8 copos de água","Dormir 7h+","Foto de progresso","Planejar a semana"]};
 var planDone={}, cupsOn=0;
 var PLANS={
-en:[{name:"Essential",amt:"US$ 12.90",hot:false,items:["Full interactive guide EN + PT","Protein calculator + day builder","7-day menu (traditional & vegan)","Home workout plan"],cta:"Get Essential",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
+en:[{name:"Essential",amt:"US$ 12.90",hot:false,items:["Full interactive guide EN + PT","Protein calculator + 146-food day builder (calories + protein)","7-day menu (traditional & vegan)","Home workout plan"],cta:"Get Essential",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Complete",amt:"US$ 17.90",hot:true,items:["Everything in Essential","Calisthenics + full gym plan","All 8 diets + organic guide","Farmers-market finder","30-day planner + water & sleep"],cta:"Get Complete",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Bundle — take all 3",amt:"US$ 24.90",hot:false,items:["Everything in Complete","Bonus: nausea-day survival kit","Bonus: shopping lists by budget","Bonus: after-the-pen maintenance plan"],cta:"Get the Bundle",href:"https://pay.cakto.com.br/z2zob2e_1466443"}],
-pt:[{name:"Essencial",amt:"R$ 29,90",hot:false,items:["Guia interativo completo PT + EN","Calculadora de proteína + monte seu dia","Cardápio de 7 dias (tradicional e vegano)","Treino em casa"],cta:"Quero o Essencial",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
+pt:[{name:"Essencial",amt:"R$ 29,90",hot:false,items:["Guia interativo completo PT + EN","Calculadora de proteína + monte seu dia com 146 alimentos (calorias + proteína)","Cardápio de 7 dias (tradicional e vegano)","Treino em casa"],cta:"Quero o Essencial",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Completo",amt:"R$ 39,90",hot:true,items:["Tudo do Essencial","Calistenia + ficha completa de academia","As 8 dietas + guia orgânico","Busca de feiras orgânicas","Planner de 30 dias + água e sono"],cta:"Quero o Completo",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Combo — leva os 3",amt:"R$ 59,90",hot:false,items:["Tudo do Completo","Bônus: kit sobrevivência dia de enjoo","Bônus: listas de compras por orçamento","Bônus: plano manutenção pós-caneta"],cta:"Quero o Combo",href:"https://pay.cakto.com.br/z2zob2e_1466443"}]};
 var FAQ={
@@ -415,12 +667,41 @@ en:[["I can barely eat. How do I hit the protein goal?","Start liquid: shakes, G
 ["Do I need a gym?","No. Water bottles at home or calisthenics 2–3× a week already give muscle the signal to stay. The gym plan is there if you prefer machines."],
 ["Organic or regular food?","Both work. Protein quantity and training matter far more than organic status. Buy organic where your budget allows; never skip protein to afford organic extras."],
 ["Can vegans do this?","Yes. The vegan menu, tofu/tempeh/lentil options and soy protein shakes hit the same target. Add B12 and plan each meal around a protein source."],
-["What happens when I stop the pen?","Keep the habits: protein first, strength training, greens, sleep, water. That is exactly what the 30-day planner and the maintenance bonus train you to do."]],
+["What happens when I stop the pen?","Keep the habits: protein first, strength training, greens, sleep, water. That is exactly what the 30-day planner and the maintenance bonus train you to do."],
+["I'm a woman over 40, 50 or 60. Is this for me?","Yes — there is a dedicated section above for 40+, 50+ and 60+, with protein, bone, balance and strength guidance for each age group."],
+["Can I eat vegan sweets on the pen?","Yes, in portions that fit your day. The builder lists 14 healthier vegan sweets with calories and protein, and the sweets section shows where to buy them."]],
 pt:[["Mal consigo comer. Como bato a meta de proteína?","Comece pelo líquido: shakes, iogurte grego, vitaminas. Coma a proteína primeiro em toda refeição, em porções pequenas, 4–5 vezes ao dia. Bater o mínimo na maioria dos dias já protege muito músculo."],
 ["Preciso de academia?","Não. Garrafa de água em casa ou calistenia 2–3× por semana já dão o sinal para o músculo ficar. A ficha de academia está aí se você preferir máquinas."],
 ["Orgânico ou comida comum?","Os dois funcionam. A quantidade de proteína e o treino importam muito mais que ser orgânico. Compre orgânico onde o bolso deixar; nunca pule a proteína para pagar extras orgânicos."],
 ["Vegano consegue?","Consegue. O cardápio vegano, tofu/tempeh/lentilha e shakes de proteína de soja batem a mesma meta. Acrescente B12 e monte cada refeição em volta de uma fonte de proteína."],
-["E quando eu parar a caneta?","Mantenha os hábitos: proteína primeiro, treino de força, folhas, sono, água. É exatamente isso que o planner de 30 dias e o bônus de manutenção treinam você a fazer."]]};
+["E quando eu parar a caneta?","Mantenha os hábitos: proteína primeiro, treino de força, folhas, sono, água. É exatamente isso que o planner de 30 dias e o bônus de manutenção treinam você a fazer."],
+["Sou mulher 40+, 50+ ou 60+. É para mim?","Sim — tem uma seção dedicada acima para 40+, 50+ e 60+, com proteína, osso, equilíbrio e força para cada faixa de idade."],
+["Posso comer doce vegano com a caneta?","Pode, na porção que cabe no seu dia. O painel lista 14 doces veganos mais saudáveis com calorias e proteína, e a seção de doces mostra onde comprar."]]};
+
+var ageGroup="40";
+var WOMEN={
+"40":{en:["40+ · Protect early, win later",["Perimenopause can start in your 40s: muscle loss speeds up, so protein (1.6–2.2 g/kg of goal weight) and strength 2–3× a week matter more than ever.","Eat protein first at every meal; greens and fiber daily for gut, skin and satiety.","Calcium from food + vitamin D check with your clinician; strength training also protects bone.","Sleep 7h+: poor sleep raises hunger and slows muscle repair, pen or no pen."]],
+pt:["40+ · Proteja cedo, ganhe depois",["A perimenopausa pode começar nos 40: a perda de músculo acelera, então proteína (1,6–2,2 g/kg do peso-meta) e força 2–3× por semana importam mais que nunca.","Proteína primeiro em toda refeição; folhas e fibras todo dia para intestino, pele e saciedade.","Cálcio da comida + vitamina D acompanhada com seu médico; treino de força também protege o osso.","Durma 7h+: sono ruim aumenta a fome e atrasa a recuperação do músculo, com ou sem caneta."]]},
+"50":{en:["50+ · Menopause: muscle and bone together",["After menopause, bone density and muscle drop faster. Resistance training is your best ally for both — home, calisthenics or gym.","Spread protein over 3–4 meals; do not save it all for dinner.","Calcium, vitamin D and (for vegans) B12 deserve a lab check with your clinician.","Add balance work (single-leg stands, heel raises) and daily walks for heart and waist health."]],
+pt:["50+ · Menopausa: músculo e osso juntos",["Depois da menopausa, osso e músculo caem mais rápido. Treino de força é seu maior aliado dos dois — casa, calistenia ou academia.","Divida a proteína em 3–4 refeições; não guarde tudo para o jantar.","Cálcio, vitamina D e (para veganas) B12 merecem exame com seu médico.","Acrescente equilíbrio (ficar num pé só, subir na ponta do pé) e caminhada diária para coração e cintura."]]},
+"60":{en:["60+ · Strength, balance and independence",["Muscle now means independence: getting up, carrying shopping, avoiding falls. Strength + balance 2–3× a week, gentle and progressive.","Aim for a solid protein portion at each meal (about 30–40 g if your clinician agrees — kidney health comes first).","Small, frequent, easy-to-chew meals help when appetite is tiny on the pen; liquid protein counts.","Hydrate on schedule, review medicines with your clinician, and keep greens daily for gut and micronutrients."]],
+pt:["60+ · Força, equilíbrio e independência",["Músculo agora é independência: levantar, carregar compras, evitar quedas. Força + equilíbrio 2–3× por semana, leve e progressivo.","Busque uma porção firme de proteína em cada refeição (cerca de 30–40 g se seu médico concordar — rim em primeiro lugar).","Refeições pequenas, frequentes e fáceis de mastigar ajudam quando o apetite some com a caneta; proteína líquida conta.","Beba água por horário, revise os remédios com seu médico e mantenha folhas todo dia para intestino e vitaminas."]]}};
+function renderWomen(){
+$("ageTabs").innerHTML=["40","50","60"].map(function(a){
+return '<button class="tab'+(ageGroup===a?" on":"")+'" onclick="ageGroup=\''+a+'\';renderWomen()">'+a+"+</button>"}).join("");
+var w=WOMEN[ageGroup][lang];$("ageTitle").textContent=w[0];
+$("ageList").innerHTML=w[1].map(function(x){return "<li>"+x+"</li>"}).join("");}
+var SWEET_STORES={
+en:[["🇧🇷 In Brazil: natural & vegan stores","Chains like Mundo Verde, Bio Mundo and Divina Terra, plus local empórios naturais and vegan bakeries (confeitarias veganas), carry date balls, chia puddings, vegan chocolate and sugar-free açaí. In São Paulo, look around Santana, Santa Terezinha, Pinheiros and Vila Madalena, and at organic street markets."],
+["🌎 Abroad: where to look","Whole Foods, Sprouts and Trader Joe's (USA), Holland & Barrett (UK) and local vegan bakeries stock healthier vegan sweets. Search maps for “vegan bakery” or “health food store” near you."],
+["🏷️ Read the label like a pro","“Vegan” does not mean low-calorie. Check sugar, portion size, fiber and protein. Dates and honey-free syrups still count as sugar — add the sweet in the builder above so your day stays honest."]],
+pt:[["🇧🇷 No Brasil: lojas naturais e veganas","Redes como Mundo Verde, Bio Mundo e Divina Terra, empórios naturais do bairro e confeitarias veganas têm bolinhas de tâmara, pudim de chia, chocolate vegano e açaí sem açúcar. Em São Paulo, procure em Santana, Santa Terezinha, Pinheiros e Vila Madalena, e nas feiras orgânicas."],
+["🌎 No exterior: onde procurar","Whole Foods, Sprouts e Trader Joe's (EUA), Holland & Barrett (Reino Unido) e confeitarias veganas locais têm doces veganos mais saudáveis. Busque no mapa por “vegan bakery” ou “health food store” perto de você."],
+["🏷️ Leia o rótulo como profissional","“Vegano” não quer dizer pouca caloria. Confira açúcar, tamanho da porção, fibra e proteína. Tâmara e xaropes sem mel também contam como açúcar — adicione o doce no painel acima para o dia ficar honesto."]]};
+function renderSweets(){$("sweetGrid").innerHTML=SWEET_STORES[lang].map(function(c){
+return '<div class="card storeCard"><h3>'+c[0]+"</h3><p>"+c[1]+"</p></div>"}).join("");}
+function goSweets(){foodCat="sweets";$("foodSearch").value="";renderFoods();
+document.getElementById("build").scrollIntoView({behavior:"smooth"});}
 function $(id){return document.getElementById(id)}
 function goalMin(){return Math.round($("weight").value*1.6)}
 function setLang(l){lang=l;document.documentElement.lang=(l==="pt"?"pt-BR":"en");
@@ -428,23 +709,55 @@ $("btnEn").classList.toggle("on",l==="en");$("btnPt").classList.toggle("on",l===
 document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(T[l][k])el.textContent=T[l][k]});
 $("h1").innerHTML=T[l].h1;
 $("heroChips").innerHTML=T[l].chips.map(function(c){return '<span class="chip">'+c+"</span>"}).join("");
-$("marketSearch").placeholder=T[l].marketPh;
-renderCalc();renderFoods();renderMenuTabs();renderMenu();renderDietFilters();renderDiets();renderMarkets();renderModeTabs();renderWorkout();renderPlanner();renderCups();calcSleep();renderPricing();renderFaq();}
+$("marketSearch").placeholder=T[l].marketPh;$("foodSearch").placeholder=T[l].foodSearchPh;$("customMsg").textContent="";
+renderWomen();renderCalc();renderFoods();renderSweets();renderMenuTabs();renderMenu();renderDietFilters();renderDiets();renderMarkets();renderModeTabs();renderWorkout();renderPlanner();renderCups();calcSleep();renderPricing();renderFaq();}
 function renderCalc(){var w=+$("weight").value;
 $("weightOut").textContent=lang==="en"?w+" kg ("+Math.round(w*2.205)+" lb)":w+" kg";
 $("pMin").textContent=Math.round(w*1.6)+"g";$("pMax").textContent=Math.round(w*2.2)+"g";
 $("pMeal").textContent=Math.round(w*1.6/4)+"–"+Math.round(w*2.2/4)+"g";renderFoodTotal();}
-function renderFoods(){$("foods").innerHTML=FOODS.map(function(f,i){
-return '<button class="food'+(selected[i]?" on":"")+'" onclick="toggleFood('+i+')">'+f[lang]+' <small>'+f.p+'g</small></button>'}).join("");renderFoodTotal();}
-function toggleFood(i){selected[i]=!selected[i];renderFoods()}
+var FOOD_CATS=[["all","🍽️ All","🍽️ Todos"],["prot","🍗 Protein","🍗 Proteínas"],["vegan","🌱 Vegan protein","🌱 Proteína vegana"],["leaves","🥬 Leaves & greens","🥬 Folhas e verduras"],["veg","🥦 Vegetables","🥦 Legumes e vegetais"],["fruit","🍎 Fruit","🍎 Frutas"],["carbs","🍠 Carbs & tubers","🍠 Carboidratos e raízes"],["fats","🥑 Fats, nuts & seeds","🥑 Gorduras boas e castanhas"],["sweets","🍰 Vegan sweets","🍰 Doces veganos"],["custom","⭐ My foods","⭐ Meus alimentos"]];
+function catCount(c){return c==="all"?FOODS.length:FOODS.filter(function(f){return f.cat===c}).length}
+function renderFoodCats(){
+$("foodCats").innerHTML=FOOD_CATS.map(function(c){
+return '<button class="tab'+(foodCat===c[0]?" on":"")+'" onclick="foodCat=\''+c[0]+'\';renderFoods()">'+(lang==="en"?c[1]:c[2])+" ("+catCount(c[0])+")</button>"}).join("");
+$("foodCount").textContent=lang==="en"?FOODS.length+" foods to build your day — tap, swap, adjust portions.":FOODS.length+" alimentos para montar seu dia — toque, troque, ajuste as porções.";}
+function normTxt(x){return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function escHtml(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function renderFoods(){renderFoodCats();
+var q=normTxt($("foodSearch").value||"");
+var list=FOODS.map(function(f,i){return{f:f,i:i}}).filter(function(x){
+if(q)return normTxt(x.f.en+" "+x.f.pt).indexOf(q)>=0;
+return foodCat==="all"||x.f.cat===foodCat;});
+$("foods").innerHTML=list.map(function(x){var f=x.f,on=!!selected[x.i];
+return '<button class="food'+(on?" on":"")+'" aria-pressed="'+on+'" onclick="toggleFood('+x.i+')">'+(on?"✓ ":"")+escHtml(f[lang])
++"<small>"+f.p+"g "+(lang==="en"?"protein":"proteína")+" · "+f.k+" kcal</small></button>"}).join("")
+||'<p class="note">'+(lang==="en"?"No food found. Add it below as your own food.":"Alimento não encontrado. Adicione abaixo como seu alimento.")+"</p>";
+renderFoodTotal();}
+function toggleFood(i){if(selected[i])delete selected[i];else selected[i]=1;renderFoods()}
+function changeQty(i,d){selected[i]=(selected[i]||0)+d;if(selected[i]<=0)delete selected[i];renderFoods()}
 function clearFoods(){selected={};renderFoods()}
-function renderFoodTotal(){var total=0;FOODS.forEach(function(f,i){if(selected[i])total+=f.p});
-var goal=goalMin(),pct=Math.min(100,Math.round(total/goal*100));
+function addCustomFood(){var name=$("customName").value.trim(),p=parseFloat($("customProtein").value),k=parseFloat($("customKcal").value);
+if(!name||isNaN(p)||isNaN(k)||p<0||k<0){$("customMsg").textContent=lang==="en"?"Fill name, protein and calories to add your food.":"Preencha nome, proteína e calorias para adicionar.";return}
+FOODS.push({cat:"custom",en:name,pt:name,p:Math.round(p),k:Math.round(k)});
+selected[FOODS.length-1]=1;foodCat="custom";$("foodSearch").value="";
+$("customName").value="";$("customProtein").value="";$("customKcal").value="";
+$("customMsg").textContent=lang==="en"?"✓ Added to your day.":"✓ Adicionado ao seu dia.";renderFoods();}
+function renderFoodTotal(){if(!$("totalProtein"))return;
+var tp=0,tk=0;Object.keys(selected).forEach(function(i){tp+=FOODS[i].p*selected[i];tk+=FOODS[i].k*selected[i]});
+var goal=goalMin(),pct=Math.min(100,Math.round(tp/goal*100));
 $("barFill").style.width=pct+"%";
-$("totalTxt").textContent=lang==="en"?total+"g of "+goal+"g minimum ("+pct+"%)":total+"g de "+goal+"g mínimo ("+pct+"%)";
-$("feedback").textContent=total>=goal?(lang==="en"?"🎉 Goal hit! That is a muscle-protecting day.":"🎉 Meta batida! Esse é um dia que protege o músculo.")
-:total>=goal*0.6?(lang==="en"?"Almost there — one more protein source closes the gap.":"Quase lá — mais uma fonte de proteína fecha a conta.")
-:(lang==="en"?"Tap foods above to build your day. Protein first, greens with it.":"Toque nos alimentos acima para montar seu dia. Proteína primeiro, folhas junto.");}
+$("totalProtein").textContent=tp+"g";$("totalKcal").textContent=tk;$("totalPct").textContent=pct+"%";
+$("totalTxt").textContent=lang==="en"?tp+"g protein · "+tk+" kcal — goal "+goal+"g minimum ("+pct+"%)"
+:tp+"g de proteína · "+tk+" kcal — meta "+goal+"g mínimo ("+pct+"%)";
+$("feedback").textContent=tp>=goal?(lang==="en"?"🎉 Protein goal hit! That is a muscle-protecting day.":"🎉 Meta de proteína batida! Esse é um dia que protege o músculo.")
+:tp>=goal*0.6?(lang==="en"?"Almost there — one more protein source closes the gap.":"Quase lá — mais uma fonte de proteína fecha a conta.")
+:(lang==="en"?"Tap foods above to build your day. Protein first, greens with it — calories add up as you go.":"Toque nos alimentos acima para montar seu dia. Proteína primeiro, folhas junto — as calorias somam conforme você monta.");
+var keys=Object.keys(selected);
+$("selectedList").innerHTML=keys.length?keys.map(function(i){var f=FOODS[i],q=selected[i];
+return '<div class="selRow"><span class="grow"><strong>'+escHtml(f[lang])+"</strong><br>"+(f.p*q)+"g "+(lang==="en"?"protein":"proteína")+" · "+(f.k*q)+' kcal</span>'
++'<button class="qtyBtn" aria-label="-" onclick="changeQty('+i+',-1)">−</button><span class="qtyNum">'+q+'</span>'
++'<button class="qtyBtn" aria-label="+" onclick="changeQty('+i+',1)">+</button></div>'}).join("")
+:'<p class="note">'+(lang==="en"?"Nothing yet — tap a food above to start your day.":"Nada ainda — toque em um alimento acima para começar seu dia.")+"</p>";}
 function renderMenuTabs(){
 $("dietTabs").innerHTML=[["trad",lang==="en"?"🍗 Traditional":"🍗 Tradicional"],["vegan",lang==="en"?"🌱 Vegan":"🌱 Vegano"]].map(function(d){
 return '<button class="tab'+(menuType===d[0]?" on":"")+'" onclick="menuType=\''+d[0]+'\';renderMenuTabs();renderMenu()">'+d[1]+"</button>"}).join("");
@@ -456,8 +769,8 @@ function renderDietFilters(){var F=[["all",lang==="en"?"All":"Todas"],["organic"
 $("dietFilters").innerHTML=F.map(function(f){return '<button class="tab'+(dietFilter===f[0]?" on":"")+'" onclick="dietFilter=\''+f[0]+'\';renderDietFilters();renderDiets()">'+f[1]+"</button>"}).join("");}
 function renderDiets(){var list=DIETS.filter(function(d){return dietFilter==="all"||d.tags.indexOf(dietFilter)>=0});
 $("dietGrid").innerHTML=list.map(function(d){return '<div class="card"><h3>'+d[lang][0]+"</h3><p>"+d[lang][1]+"</p></div>"}).join("");}
-function renderMarkets(){var q=($("marketSearch").value||"").toLowerCase();
-var list=MARKETS.filter(function(m){return !q||(m[0]+" "+m[1]).toLowerCase().indexOf(q)>=0});
+function renderMarkets(){var q=normTxt($("marketSearch").value||"");
+var list=MARKETS.filter(function(m){return !q||normTxt(m[0]+" "+m[1]).indexOf(q)>=0});
 $("marketCount").textContent=lang==="en"?list.length+" area guides found — search by zone, neighborhood or city.":list.length+" guias de região encontrados — busque por zona, bairro ou cidade.";
 $("marketGrid").innerHTML=list.map(function(m){return '<div class="card market"><div><b>📍 '+m[0]+"</b><p>"+m[1]+"</p><p>"+(lang==="en"?m[3]:m[2])+"</p></div></div>"}).join("")
 ||'<div class="card"><p>'+(lang==="en"?"No match. Try a city or zone name.":"Nada encontrado. Tente o nome da cidade ou zona.")+"</p></div>";}
