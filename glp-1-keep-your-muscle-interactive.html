@@ -172,7 +172,96 @@ details{background:rgba(255,255,255,.035);border-color:transparent}
 .grid2,.grid3{gap:20px}
 .tabs{gap:10px;margin-bottom:22px}
 @media(max-width:640px){section{padding:44px 0}.hero{padding:36px 0 8px}header .cta{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Modern interactive buttons: depth, sheen, press + ripple feedback */
+button,a.cta,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cta,.tab,.food,.day,.cup,.qtyBtn,.lang button{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,filter .18s ease}
+.cta{background:linear-gradient(180deg,#ff8566,var(--coral) 55%,#f2543a);box-shadow:0 10px 24px rgba(255,106,77,.28),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.14)}
+.cta.lime{background:linear-gradient(180deg,#cdf79b,var(--lime) 55%,var(--lime2));box-shadow:0 10px 24px rgba(143,224,74,.26),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(0,0,0,.12)}
+.cta.ghost{background:rgba(183,242,109,.06);box-shadow:inset 0 0 0 1px rgba(183,242,109,.25)}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
+a.cta::after{content:"→";display:inline-block;margin-left:10px;font-weight:900;transition:transform .2s ease}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.cta:hover::before{transform:translateX(120%)}
+a.cta:hover::after{transform:translateX(4px)}
+.tab{border:1px solid var(--line)}
+.tab:hover,.food:hover,.day:hover{transform:translateY(-2px);border-color:var(--lime2);color:#fff}
+.tab.on,.food.on,.day.on{box-shadow:0 8px 20px rgba(143,224,74,.30),inset 0 1px 0 rgba(255,255,255,.6);animation:btnPop .28s cubic-bezier(.34,1.56,.64,1)}
+.tab.on:hover,.food.on:hover,.day.on:hover{color:#06231a}
+.food{border:1px solid rgba(255,255,255,.07)}
+.day{border:1px solid var(--line)}
+.day.on::after{content:"✓";position:absolute;top:3px;right:6px;font-size:.72rem;font-weight:900}
+.lang{box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}
+.lang button:hover{color:#fff}
+.lang button.on{box-shadow:0 4px 14px rgba(143,224,74,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.qtyBtn:hover{background:var(--lime);color:#06231a;transform:translateY(-1px)}
+.cup{transition:transform .18s cubic-bezier(.34,1.56,.64,1),background-color .25s ease,border-color .25s ease}
+.cup:hover{transform:translateY(-3px);border-color:#7cc4ff}
+.cup.on{background:linear-gradient(180deg,#4aa3e8,#1d6fb8);box-shadow:0 8px 18px rgba(29,111,184,.4);animation:btnPop .28s cubic-bezier(.34,1.56,.64,1)}
+.cta:active,.tab:active,.food:active,.day:active,.cup:active,.qtyBtn:active,.lang button:active{transform:scale(.96);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+button:focus-visible,a.cta:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);pointer-events:none;animation:ripple .55s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@keyframes btnPop{0%{transform:scale(.96)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--lime2),var(--lime));box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:#fff;border:4px solid var(--lime2);box-shadow:0 6px 16px rgba(0,0,0,.45);transition:transform .15s ease}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--lime2),var(--lime))}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--lime2);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+input[type=text],input[type=search],input[type=time],input[type=number],select{transition:border-color .18s ease,box-shadow .18s ease}
+input[type=text]:focus,input[type=search]:focus,input[type=time]:focus,input[type=number]:focus,select:focus{border-color:var(--lime2);box-shadow:0 0 0 4px rgba(143,224,74,.18);outline:none}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--lime);font-weight:900;transition:transform .25s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details{transition:background-color .2s ease}
+details[open]{background:rgba(255,255,255,.055)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.cta::before{display:none}}
+
+/* Guide assistant: floating button + chat panel (keeps the page decluttered) */
+.aiFab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:81;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 22px;min-height:58px;background:linear-gradient(180deg,#cdf79b,var(--lime) 55%,var(--lime2));color:#06231a;font-weight:900;font-size:1.05rem;cursor:pointer;box-shadow:0 14px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease,filter .18s ease}
+.aiFab:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.aiFab:active{transform:scale(.96)}
+.aiFab svg{width:24px;height:24px;flex:none}
+.aiPanel{position:fixed;right:18px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:min(430px,calc(100vw - 24px));max-height:min(660px,calc(100dvh - 118px));display:flex;flex-direction:column;background:#073026;border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;animation:aiIn .25s ease}
+.aiPanel[hidden]{display:none}
+@keyframes aiIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.aiHead{display:flex;align-items:center;gap:12px;padding:16px 18px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line)}
+.aiAvatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#cdf79b,var(--lime));display:grid;place-items:center;color:#06231a;flex:none}
+.aiAvatar svg{width:24px;height:24px}
+.aiHead h3{margin:0;font-size:1.12rem;line-height:1.2}
+.aiHead p{margin:2px 0 0;color:var(--mut);font-size:.88rem;line-height:1.3}
+.aiClose{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;font-size:1.3rem;cursor:pointer;flex:none;transition:transform .15s ease,border-color .15s ease}
+.aiClose:hover{border-color:var(--lime2);transform:rotate(90deg)}
+.aiMsgs{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:110px}
+.aiHead,.aiChips,.aiForm,.aiNote{flex:none}
+.aiFab,.aiAction,.aiChip,.aiSend,.aiClose{overflow:hidden}
+.aiAction,.aiChip,.aiSend,.aiClose{position:relative}
+.aiMsg{max-width:88%;padding:12px 15px;border-radius:18px;line-height:1.5;font-size:1rem;overflow-wrap:anywhere}
+.aiMsg.bot{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:6px}
+.aiMsg.user{align-self:flex-end;background:var(--lime);color:#06231a;font-weight:700;border-bottom-right-radius:6px}
+.aiActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.aiAction{border:2px solid var(--lime2);background:#031812;color:var(--lime);border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;min-height:42px;font-size:.92rem;transition:transform .15s ease,background-color .15s ease,color .15s ease}
+.aiAction:hover{background:var(--lime);color:#06231a;transform:translateY(-1px)}
+.aiAction:active{transform:scale(.96)}
+.aiTyping{display:inline-flex;gap:5px;align-items:center;padding:16px}
+.aiTyping i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:aiBlink 1s infinite}
+.aiTyping i:nth-child(2){animation-delay:.18s}.aiTyping i:nth-child(3){animation-delay:.36s}
+@keyframes aiBlink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.aiChips{display:flex;gap:8px;flex-wrap:wrap;padding:2px 16px 12px}
+.aiChip{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;font-size:.9rem;min-height:40px;transition:transform .15s ease,color .15s ease,border-color .15s ease}
+.aiChip:hover{color:#fff;border-color:var(--lime2);transform:translateY(-1px)}
+.aiChip:active{transform:scale(.96)}
+.aiForm{display:flex;gap:9px;padding:12px 14px 8px;border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
+.aiForm input{flex:1;min-width:0}
+.aiSend{border:0;border-radius:14px;background:linear-gradient(180deg,#ff8566,var(--coral) 55%,#f2543a);color:#fff;font-weight:900;padding:0 20px;cursor:pointer;min-height:58px;box-shadow:0 8px 20px rgba(255,106,77,.28),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease,filter .15s ease}
+.aiSend:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.aiSend:active{transform:scale(.96)}
+.aiNote{padding:2px 16px 13px;margin:0;color:var(--mut);font-size:.82rem;line-height:1.4;background:rgba(0,0,0,.18)}
+body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:640px){.hero{padding-top:20px}h1{margin:14px 0 10px}.lead{font-size:1.16rem}.heroBtns{margin:18px 0}}
+@media(max-width:520px){.aiPanel{right:12px;left:12px;width:auto;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.aiFab{right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:11px 16px;min-height:50px;font-size:.98rem;gap:8px}.aiFab svg{width:20px;height:20px}.aiMsg{max-width:92%}}
 </style>
 </head>
 <body>
@@ -359,6 +448,25 @@ details{background:rgba(255,255,255,.035);border-color:transparent}
   <p data-t="disclaimer"></p>
   <p><strong id="footerBrand">GLP-1: Keep Your Muscle</strong> · <span data-t="footerTag"></span></p>
 </div></footer>
+
+<button class="aiFab" id="aiFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiPanel">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 2.5 12.9 9.1 19.5 11 12.9 12.9 11 19.5 9.1 12.9 2.5 11 9.1 9.1Z"/><path fill="currentColor" d="M18.6 14.8l.9 3.1 3.1.9-3.1.9-.9 3.1-.9-3.1-3.1-.9 3.1-.9Z"/></svg>
+  <span id="aiFabTxt">Assistant</span>
+</button>
+<div class="aiPanel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle" hidden>
+  <div class="aiHead">
+    <div class="aiAvatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 2.5 12.9 9.1 19.5 11 12.9 12.9 11 19.5 9.1 12.9 2.5 11 9.1 9.1Z"/><path fill="currentColor" d="M18.6 14.8l.9 3.1 3.1.9-3.1.9-.9 3.1-.9-3.1-3.1-.9 3.1-.9Z"/></svg></div>
+    <div><h3 id="aiTitle">Guide assistant</h3><p id="aiSub"></p></div>
+    <button class="aiClose" id="aiClose" aria-label="Close">×</button>
+  </div>
+  <div class="aiMsgs" id="aiMsgs" aria-live="polite"></div>
+  <div class="aiChips" id="aiChips"></div>
+  <form class="aiForm" id="aiForm">
+    <input type="text" id="aiInput" maxlength="300" autocomplete="off">
+    <button class="aiSend" id="aiSend" type="submit">Send</button>
+  </form>
+  <p class="aiNote" id="aiNote"></p>
+</div>
 <script>
 var lang = "en";
 var T = {
@@ -676,10 +784,10 @@ var mode="home", woIdx=-1, woTimerInt=null, woSec=40;
 var PLAN_TASKS={en:["Protein at breakfast","Strength workout","Greens at lunch + dinner","8 glasses of water","7h+ sleep","Progress photo","Plan the week"],pt:["Proteína no café","Treino de força","Folhas no almoço + jantar","8 copos de água","Dormir 7h+","Foto de progresso","Planejar a semana"]};
 var planDone={}, cupsOn=0;
 var PLANS={
-en:[{name:"Essential",amt:"US$ 12.90",hot:false,items:["Full interactive guide — English + Português","Protein calculator + 146-food day builder (calories + protein)","7-day menu (traditional & vegan)","Home workout plan"],cta:"Get Essential",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
+en:[{name:"Essential",amt:"US$ 12.90",hot:false,items:["Full interactive guide — English + Português","Guide assistant inside it — ask in English or Português","Protein calculator + 146-food day builder (calories + protein)","7-day menu (traditional & vegan)","Home workout plan"],cta:"Get Essential",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Complete",amt:"US$ 17.90",hot:true,items:["Everything in Essential","Calisthenics + full gym plan","All 8 diets + organic guide","Farmers-market finder","30-day planner + water & sleep"],cta:"Get Complete",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Bundle — take all 3",amt:"US$ 24.90",hot:false,items:["Everything in Complete","Bonus: nausea-day survival kit","Bonus: shopping lists by budget","Bonus: after-the-pen maintenance plan"],cta:"Get the Bundle",href:"https://pay.cakto.com.br/z2zob2e_1466443"}],
-pt:[{name:"Essencial",amt:"R$ 29,90",hot:false,items:["Guia interativo completo — português + inglês","Calculadora de proteína + monte seu dia com 146 alimentos (calorias + proteína)","Cardápio de 7 dias (tradicional e vegano)","Treino em casa"],cta:"Quero o Essencial",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
+pt:[{name:"Essencial",amt:"R$ 29,90",hot:false,items:["Guia interativo completo — português + inglês","Assistente dentro do guia — pergunte em português ou inglês","Calculadora de proteína + monte seu dia com 146 alimentos (calorias + proteína)","Cardápio de 7 dias (tradicional e vegano)","Treino em casa"],cta:"Quero o Essencial",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Completo",amt:"R$ 39,90",hot:true,items:["Tudo do Essencial","Calistenia + ficha completa de academia","As 8 dietas + guia orgânico","Busca de feiras orgânicas","Plano de 30 dias + água e sono"],cta:"Quero o Completo",href:"https://pay.cakto.com.br/z2zob2e_1466443"},
 {name:"Combo — leva os 3",amt:"R$ 59,90",hot:false,items:["Tudo do Completo","Bônus: kit sobrevivência dia de enjoo","Bônus: listas de compras por orçamento","Bônus: plano manutenção pós-caneta"],cta:"Quero o Combo",href:"https://pay.cakto.com.br/z2zob2e_1466443"}]};
 var FAQ={
@@ -689,14 +797,16 @@ en:[["I can barely eat. How do I hit the protein goal?","Start liquid: shakes, G
 ["Can vegans do this?","Yes. The vegan menu, tofu/tempeh/lentil options and soy protein shakes hit the same target. Add B12 and plan each meal around a protein source."],
 ["What happens when I stop the pen?","Keep the habits: protein first, strength training, greens, sleep, water. That is exactly what the 30-day planner and the maintenance bonus train you to do."],
 ["I'm a woman over 40, 50 or 60. Is this for me?","Yes — there is a dedicated section above for 40+, 50+ and 60+, with protein, bone, balance and strength guidance for each age group."],
-["Can I eat vegan sweets on the pen?","Yes, in portions that fit your day. The builder lists 14 healthier vegan sweets with calories and protein, and the sweets section shows where to buy them."]],
+["Can I eat vegan sweets on the pen?","Yes, in portions that fit your day. The builder lists 14 healthier vegan sweets with calories and protein, and the sweets section shows where to buy them."],
+["Does the guide have an assistant?","Yes — tap “Assistant” at the bottom of the screen and ask in English or Português: your protein goal, what to eat on nausea days, a vegan day, workouts, sweets or markets. It answers from this guide and from what you have already picked on the page."]],
 pt:[["Mal consigo comer. Como bato a meta de proteína?","Comece pelo líquido: shakes, iogurte grego, vitaminas. Coma a proteína primeiro em toda refeição, em porções pequenas, 4–5 vezes ao dia. Bater o mínimo na maioria dos dias já protege muito músculo."],
 ["Preciso de academia?","Não. Garrafa de água em casa ou calistenia 2–3× por semana já dão o sinal para o músculo ficar. A ficha de academia está aí se você preferir máquinas."],
 ["Orgânico ou comida comum?","Os dois funcionam. A quantidade de proteína e o treino importam muito mais que ser orgânico. Compre orgânico onde o bolso deixar; nunca pule a proteína para pagar extras orgânicos."],
 ["Vegano consegue?","Consegue. O cardápio vegano, tofu/tempeh/lentilha e shakes de proteína de soja batem a mesma meta. Acrescente B12 e monte cada refeição em volta de uma fonte de proteína."],
 ["E quando eu parar a caneta?","Mantenha os hábitos: proteína primeiro, treino de força, folhas, sono, água. É exatamente isso que o plano de 30 dias e o bônus de manutenção treinam você a fazer."],
 ["Sou mulher 40+, 50+ ou 60+. É para mim?","Sim — tem uma seção dedicada acima para 40+, 50+ e 60+, com proteína, osso, equilíbrio e força para cada faixa de idade."],
-["Posso comer doce vegano com a caneta?","Pode, na porção que cabe no seu dia. O painel lista 14 doces veganos mais saudáveis com calorias e proteína, e a seção de doces mostra onde comprar."]]};
+["Posso comer doce vegano com a caneta?","Pode, na porção que cabe no seu dia. O painel lista 14 doces veganos mais saudáveis com calorias e proteína, e a seção de doces mostra onde comprar."],
+["O guia tem um assistente?","Tem — toque em “Assistente” no canto da tela e pergunte em português ou inglês: sua meta de proteína, o que comer em dia de enjoo, um dia vegano, treino, doces ou feiras. Ele responde a partir deste guia e do que você já escolheu na página."]]};
 
 var ageGroup="40";
 var WOMEN={
@@ -733,7 +843,7 @@ $("brandSpan").textContent=l==="pt"?"· Sem Perder Músculo":"· Keep Your Muscl
 $("footerBrand").textContent=l==="pt"?"GLP-1: Sem Perder Músculo":"GLP-1: Keep Your Muscle";
 document.title=l==="pt"?"GLP-1: Sem Perder Músculo — Guia Interativo":"GLP-1: Keep Your Muscle — Interactive Guide";
 $("marketSearch").placeholder=T[l].marketPh;$("foodSearch").placeholder=T[l].foodSearchPh;$("customMsg").textContent="";
-renderWomen();renderCalc();renderFoods();renderSweets();renderMenuTabs();renderMenu();renderDietFilters();renderDiets();renderMarkets();renderModeTabs();renderWorkout();renderPlanner();renderCups();calcSleep();renderPricing();renderFaq();}
+renderWomen();renderCalc();renderFoods();renderSweets();renderMenuTabs();renderMenu();renderDietFilters();renderDiets();renderMarkets();renderModeTabs();renderWorkout();renderPlanner();renderCups();calcSleep();renderPricing();renderFaq();if(typeof renderAssistantChrome==="function")renderAssistantChrome();}
 function renderCalc(){var w=+$("weight").value;
 $("weightOut").textContent=lang==="en"?w+" kg ("+Math.round(w*2.205)+" lb)":w+" kg";
 $("pMin").textContent=Math.round(w*1.6)+"g";$("pMax").textContent=Math.round(w*2.2)+"g";
@@ -855,7 +965,253 @@ if(l.indexOf("en")===0)return "en";}
 try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
 if(tz.indexOf("America/Sao_Paulo")===0||tz.indexOf("America/Fortaleza")===0||tz.indexOf("America/Recife")===0||tz.indexOf("America/Bahia")===0||tz.indexOf("America/Manaus")===0||tz.indexOf("America/Belem")===0||tz.indexOf("America/Cuiaba")===0||tz.indexOf("America/Porto_Velho")===0||tz.indexOf("America/Rio_Branco")===0)return "pt";}catch(e){}
 return "en";}
+/* ---- Guide assistant: answers in PT or EN from the guide's own content
+   and from the visitor's live selections on this page (goal, foods, workout).
+   Runs entirely in the browser: no server, no per-question cost. ---- */
+var AI_T={
+en:{fab:"Assistant",title:"Guide assistant",sub:"Protein, food, workouts, sweets, markets…",ph:"Type your question…",send:"Send",close:"Close assistant",
+note:"Answers come from this guide's content and your selections on this page. Not medical advice.",
+welcome:"Hi! I'm the guide assistant. 💪\nAsk me about your **protein goal**, what to eat on **nausea days**, a **vegan day**, **workouts**, **vegan sweets** or **markets** — I also use what you've already picked on this page.",
+chips:["Protein goal?","Nausea: what to eat?","Build a vegan day","Home workout","Vegan sweets: where?","Protein missing today?"]},
+pt:{fab:"Assistente",title:"Assistente do guia",sub:"Proteína, comida, treino, doces, feiras…",ph:"Digite sua pergunta…",send:"Enviar",close:"Fechar assistente",
+note:"As respostas vêm do conteúdo deste guia e das suas escolhas nesta página. Não é orientação médica.",
+welcome:"Oi! Sou o assistente do guia. 💪\nPergunte sobre sua **meta de proteína**, o que comer em **dia de enjoo**, um **dia vegano**, **treino**, **doces veganos** ou **feiras** — eu também uso o que você já escolheu nesta página.",
+chips:["Minha meta de proteína?","Enjoo: o que comer?","Monte um dia vegano","Treino em casa","Doce vegano: onde compro?","Faltam quantas proteínas?"]}};
+var aiStarted=false;
+function renderAssistantChrome(){if(!$("aiFabTxt"))return;var t=AI_T[lang];
+$("aiFabTxt").textContent=t.fab;$("aiTitle").textContent=t.title;$("aiSub").textContent=t.sub;
+$("aiInput").placeholder=t.ph;$("aiSend").textContent=t.send;
+$("aiClose").setAttribute("aria-label",t.close);$("aiNote").textContent=t.note;
+$("aiChips").innerHTML=t.chips.map(function(c){return '<button type="button" class="aiChip">'+escHtml(c)+"</button>"}).join("");
+Array.prototype.forEach.call($("aiChips").children,function(b){
+b.addEventListener("click",function(){aiAsk(b.textContent)})});}
+function aiFormat(x){return escHtml(x).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>")}
+function aiAddMsg(text,who,actions){var d=document.createElement("div");
+d.className="aiMsg "+who;d.innerHTML=aiFormat(text);
+if(actions&&actions.length){var row=document.createElement("div");row.className="aiActions";
+actions.forEach(function(a){var b=document.createElement("button");b.type="button";b.className="aiAction";
+b.textContent=a.label;b.setAttribute("data-action",a.action);
+if(a.data!==undefined)b.setAttribute("data-data",a.data);row.appendChild(b)});d.appendChild(row)}
+$("aiMsgs").appendChild(d);$("aiMsgs").scrollTop=$("aiMsgs").scrollHeight;return d}
+function aiOpen(open){var p=$("aiPanel"),show=(typeof open==="boolean")?open:p.hidden;
+p.hidden=!show;$("aiFab").setAttribute("aria-expanded",show);
+if(show&&!aiStarted){aiStarted=true;aiAddMsg(AI_T[lang].welcome,"bot")}
+if(show)setTimeout(function(){$("aiInput").focus()},60)}
+$("aiFab").addEventListener("click",function(){aiOpen()});
+$("aiClose").addEventListener("click",function(){aiOpen(false);$("aiFab").focus()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("aiPanel").hidden)aiOpen(false)});
+$("aiForm").addEventListener("submit",function(e){e.preventDefault();
+var v=$("aiInput").value.trim();if(!v)return;$("aiInput").value="";aiAsk(v)});
+$("aiMsgs").addEventListener("click",function(e){
+var b=e.target.closest?e.target.closest(".aiAction"):null;if(!b)return;
+var a=b.getAttribute("data-action"),d=b.getAttribute("data-data");
+if(a==="goto"){aiOpen(false);var el=document.getElementById(d);
+if(el)el.scrollIntoView({behavior:"smooth"})}
+else if(a==="sweets"){aiOpen(false);goSweets()}
+else if(a==="addFood"){var i=+d;selected[i]=(selected[i]||0)+1;renderFoods();var tt=aiTotals();
+aiAddMsg(lang==="pt"?"✓ **"+FOODS[i].pt+"** entrou no seu dia. Agora você está com **"+tt.p+"g de proteína** e "+tt.k+" kcal."
+:"✓ **"+FOODS[i].en+"** is in your day. You're now at **"+tt.p+"g of protein** and "+tt.k+" kcal.",
+"bot",[{label:lang==="pt"?"Ver meu dia":"See my day",action:"goto",data:"build"}])}
+else if(a==="startWorkout"){aiOpen(false);
+document.getElementById("workout").scrollIntoView({behavior:"smooth"});startWorkout()}
+else if(a==="menuVegan"){menuType="vegan";renderMenuTabs();renderMenu();aiOpen(false);
+document.getElementById("menu").scrollIntoView({behavior:"smooth"})}});
+function aiAsk(q){$("aiChips").style.display="none";aiAddMsg(q,"user");
+var typing=document.createElement("div");typing.className="aiMsg bot aiTyping";
+typing.innerHTML="<i></i><i></i><i></i>";$("aiMsgs").appendChild(typing);
+$("aiMsgs").scrollTop=$("aiMsgs").scrollHeight;
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+setTimeout(function(){if(typing.parentNode)typing.parentNode.removeChild(typing);
+var r=aiAnswer(q);aiAddMsg(r.text,"bot",r.actions)},reduce?60:520)}
+function aiLangOf(q){var s=" "+normTxt(q).replace(/[^a-z0-9]+/g," ")+" ";
+var pt="proteina enjoo treino doce doces feira feiras quanto quanta quantas como quero monte faltam falta obrigado obrigada oi ola comida academia casa preco comprar mulher mulheres agua sono cardapio vegano vegana minha meu estou onde qual quais depois";
+var en="protein nauseous nausea workout sweet sweets market markets how what build missing thank thanks hello food gym home price buy women woman water sleep menu vegan where which after";
+function hits(list){return list.split(" ").filter(function(w){return s.indexOf(" "+w+" ")>=0}).length}
+var p=hits(pt),e=hits(en);return p>e?"pt":e>p?"en":lang}
+function aiTotals(){var tp=0,tk=0;Object.keys(selected).forEach(function(i){
+tp+=FOODS[i].p*selected[i];tk+=FOODS[i].k*selected[i]});return{p:tp,k:tk}}
+var AI_STOP={proteina:1,protein:1,vegano:1,vegana:1,vegan:1,doce:1,doces:1,sweet:1,sweets:1,com:1,sem:1,para:1,with:1,cooked:1,cozida:1,cozido:1,cup:1,cups:1,xicara:1,unidade:1,unidades:1,colher:1,colheres:1,tbsp:1,scoop:1,dose:1,medium:1,media:1,grande:1,fresh:1};
+function aiFindFood(raw){var words=" "+raw.replace(/[^a-z0-9]+/g," ")+" ",best=null;
+FOODS.forEach(function(f,i){var seen={},score=0;
+normTxt(f.en+" "+f.pt).split(/[^a-z0-9]+/).forEach(function(tok){
+if(tok.length>=3&&!AI_STOP[tok]&&!/^\d/.test(tok)&&!seen[tok]){
+seen[tok]=1;if(words.indexOf(" "+tok+" ")>=0)score++}});
+if(score>0&&(!best||score>best.score))best={f:f,i:i,score:score}});
+return best}
+function aiAnswer(q){var L=aiLangOf(q),raw=normTxt(q),pt=L==="pt";
+function has(){for(var i=0;i<arguments.length;i++)if(raw.indexOf(arguments[i])>=0)return true;return false}
+function R(text,actions){return{text:text,actions:actions||[]}}
+function goto(id,labelPt,labelEn){return{label:pt?labelPt:labelEn,action:"goto",data:id}}
+var goal=goalMin(),tot=aiTotals(),missing=Math.max(0,goal-tot.p);
+/* Safety first: dose changes and red-flag symptoms go to a clinician */
+if(has("dose","dosagem","efeito colateral","side effect","dor forte","severe pain","vomit","desmaio","faint","nao consigo beber","cannot drink","can't drink","passando mal"))
+return R(pt?"⚠️ Isso é com seu médico, não com o guia: nunca mude a dose, pare ou comece remédio por conta própria.\nSe você vomita várias vezes, não consegue comer ou beber, ou sente dor forte na barriga, procure atendimento médico rápido.\nPara o enjoo leve do dia a dia, posso ajudar: pergunte “estou com enjoo, o que como?”."
+:"⚠️ That one is for your prescriber, not the guide: never change your dose, stop, or start medication on your own.\nIf you vomit repeatedly, cannot eat or drink, or have severe abdominal pain, seek medical care promptly.\nFor everyday mild nausea I can help: ask “I feel nauseous, what can I eat?”");
+if(/^(oi|ola|hello|hi|hey|bom dia|boa tarde|boa noite)\b/.test(raw)&&raw.length<32)
+return R(pt?"Oi! 💪 Pergunte sua **meta de proteína**, peça um **dia vegano**, um **treino** ou onde comprar **doce vegano**."
+:"Hi! 💪 Ask for your **protein goal**, a **vegan day**, a **workout**, or where to buy **vegan sweets**.");
+if(has("obrigad","thank"))
+return R(pt?"De nada! 💪 Proteína primeiro, força 2–3× por semana — seu músculo agradece."
+:"You're welcome! 💪 Protein first, strength 2–3× a week — your muscle thanks you.");
+var ff=aiFindFood(raw);
+if(ff&&has("adiciona","adicione","add ","coloca no meu dia","inclui","put it in my day")){
+selected[ff.i]=(selected[ff.i]||0)+1;renderFoods();var t2=aiTotals();
+return R(pt?"✓ **"+ff.f.pt+"** entrou no seu dia. Agora: **"+t2.p+"g de proteína** · "+t2.k+" kcal (meta mínima "+goal+"g)."
+:"✓ **"+ff.f.en+"** is in your day. Now: **"+t2.p+"g of protein** · "+t2.k+" kcal (minimum goal "+goal+"g).",
+[goto("build","Ver meu dia","See my day")])}
+if(ff&&has("proteina","protein","caloria","kcal","quant","how much")&&
+!has("meta","goal","falt","missing","preciso","need","por dia","per day"))
+return R(pt?"**"+ff.f.pt+"**: **"+ff.f.p+"g de proteína** · "+ff.f.k+" kcal nessa porção."
+:"**"+ff.f.en+"**: **"+ff.f.p+"g of protein** · "+ff.f.k+" kcal in that portion.",
+[{label:pt?"+ Adicionar ao meu dia":"+ Add to my day",action:"addFood",data:ff.i},
+goto("build","Montar meu dia","Build my day")]);
+/* Build / suggest a day that closes the protein gap */
+if(has("monte","montar","build me","build a","sugere","sugerir","suggest","o que comer","what should i eat","what to eat","ideia de refeicao","meal idea")&&
+!has("enjoo","nausea","nauseous","enjoado","enjoada","queasy")){
+if(missing<=0)return R(pt?"🎉 Você já bateu a meta mínima de **"+goal+"g** hoje ("+tot.p+"g · "+tot.k+" kcal). Some folhas no almoço e no jantar e o dia está redondo."
+:"🎉 You've already hit today's **"+goal+"g** minimum ("+tot.p+"g · "+tot.k+" kcal). Add greens at lunch and dinner and the day is complete.",
+[goto("build","Ver meu dia","See my day")]);
+var veganDay=has("vegano","vegana","vegan");
+var pool=FOODS.map(function(f,i){return{f:f,i:i}}).filter(function(x){
+return (veganDay?x.f.cat==="vegan":(x.f.cat==="prot"||x.f.cat==="vegan"))&&!selected[x.i]})
+.sort(function(a,b){return b.f.p-a.f.p}).slice(0,4);
+var lines=pool.map(function(x){return "• **"+x.f[L]+"** — "+x.f.p+"g · "+x.f.k+" kcal"}).join("\n");
+return R((pt?"Para fechar os **"+missing+"g** que faltam para sua meta de "+goal+"g"+(veganDay?", no modo vegano":"")+", estas opções rendem mais proteína:\n"
+:"To close the **"+missing+"g** gap to your "+goal+"g goal"+(veganDay?", vegan style":"")+", these give you the most protein:\n")
++lines+(pt?"\nProteína primeiro em cada refeição, folhas junto. Toque para adicionar:"
+:"\nProtein first at each meal, greens with it. Tap to add:"),
+[{label:(pt?"+ Adicionar ":" + Add ")+pool[0].f[L],action:"addFood",data:pool[0].i},
+goto("build","Montar meu dia","Build my day")])}
+/* How much is missing / current totals */
+if(has("falt","missing","how much more","quanto falta","ja comi","so far","total do dia","my total"))
+return R(missing>0?(pt?"Você está com **"+tot.p+"g de proteína** e "+tot.k+" kcal. Faltam **"+missing+"g** para a meta mínima de "+goal+"g — uma fonte de proteína a mais fecha a conta. Peça “monte um dia pra mim” que eu sugiro."
+:"You're at **"+tot.p+"g of protein** and "+tot.k+" kcal. **"+missing+"g** to go to your "+goal+"g minimum — one more protein source closes it. Ask me to “build me a day” and I'll suggest.")
+:(pt?"🎉 Meta batida: **"+tot.p+"g de proteína** (mínimo "+goal+"g) · "+tot.k+" kcal. Dia que protege o músculo!"
+:"🎉 Goal hit: **"+tot.p+"g of protein** (minimum "+goal+"g) · "+tot.k+" kcal. A muscle-protecting day!"),
+[goto("build","Montar meu dia","Build my day")]);
+/* Protein goal, with an optional weight in the question */
+if(has("meta","goal","quanta proteina","quanto de proteina","how much protein","proteina por dia","protein per day","preciso de proteina","protein do i need")){
+var m=raw.match(/(\d{2,3}(?:[.,]\d)?)\s*(kg|quilos|kilos|lb|lbs|pounds|libras)?/);
+var w=m?parseFloat(m[1].replace(",",".")):+$("weight").value;
+if(m&&/lb|pound|libra/.test(m[2]||""))w=Math.round(w/2.205);
+if(!(w>=35&&w<=220))w=+$("weight").value;
+return R(pt?"Para peso-meta de **"+w+" kg**: **"+Math.round(w*1.6)+"–"+Math.round(w*2.2)+"g de proteína por dia**, cerca de **"+Math.round(w*1.6/4)+"–"+Math.round(w*2.2/4)+"g por refeição** (4 refeições).\nComece pelo mínimo e suba conforme o apetite deixar. Proteína primeiro, sempre."
+:"For a goal weight of **"+w+" kg ("+Math.round(w*2.205)+" lb)**: **"+Math.round(w*1.6)+"–"+Math.round(w*2.2)+"g of protein a day**, about **"+Math.round(w*1.6/4)+"–"+Math.round(w*2.2/4)+"g per meal** (4 meals).\nStart at the minimum and climb as your appetite allows. Protein first, always.",
+[goto("calc","Ajustar na calculadora","Adjust in the calculator"),
+goto("build","Montar meu dia","Build my day")])}
+if(has("enjoo","nausea","nauseous","enjoado","enjoada","queasy","nao desce","nothing goes down","mal estar"))
+return R(pt?"Dia de enjoo pede **líquido e gelado**: shake de proteína, iogurte grego, vitamina com whey ou proteína de soja.\nGoles pequenos, pare antes de encher e evite fritura e comida muito gordurosa hoje. **Proteína líquida também conta** para a meta de "+goal+"g."
+:"Nausea days call for **liquid and cold**: a protein shake, Greek yogurt, a smoothie with whey or soy protein.\nSmall sips, stop before you feel full, and skip fried and very fatty food today. **Liquid protein still counts** toward your "+goal+"g goal.",
+[goto("build","Adicionar no meu dia","Add it to my day"),
+goto("menu","Ver o cardápio","See the menu")]);
+if(has("doce","sweet","sobremesa","dessert","chocolate","acai")){
+var sw=FOODS.filter(function(f){return f.cat==="sweets"}).slice(0,3)
+.map(function(f){return "• **"+f[L]+"** — "+f.k+" kcal · "+f.p+"g"}).join("\n");
+return R((pt?"Tem **14 doces veganos mais saudáveis** no painel, com calorias e proteína. Exemplos:\n"
+:"There are **14 healthier vegan sweets** in the builder, with calories and protein. Examples:\n")+sw+
+(pt?"\nOnde comprar: no Brasil, redes como Mundo Verde, Bio Mundo e Divina Terra, empórios naturais e confeitarias veganas (em São Paulo, Santana, Santa Terezinha, Pinheiros). Lá fora: Whole Foods, Sprouts, Trader Joe's, Holland & Barrett.\nMesmo doce saudável tem caloria — adicione no painel para contar no dia."
+:"\nWhere to buy: in Brazil, chains like Mundo Verde, Bio Mundo and Divina Terra, natural stores and vegan bakeries. Abroad: Whole Foods, Sprouts and Trader Joe's (USA), Holland & Barrett (UK).\nEven healthy sweets have calories — add them in the builder so they count."),
+[{label:pt?"Ver os 14 doces":"See the 14 sweets",action:"sweets"},
+goto("markets","Achar feiras e lojas","Find markets & stores")])}
+if(has("mulher","women","woman","menopausa","menopause")||
+(has("idade","age","anos","years old")&&/\b(4\d|5\d|6\d)\b/.test(raw))){
+var am=raw.match(/\b(4\d|5\d|6\d)\b/),g=am?(+am[1]>=60?"60":+am[1]>=50?"50":"40"):null;
+if(g){ageGroup=g;renderWomen();var winfo=WOMEN[g][L];
+return R("**"+winfo[0]+"**\n"+winfo[1].map(function(x){return "• "+x}).join("\n"),
+[goto("women","Ver a seção "+g+"+","See the "+g+"+ section")])}
+return R(pt?"Vocês estão incluídas: tem seção para **40+, 50+ e 60+** — proteína, osso, equilíbrio e força para cada idade. Me diga sua faixa (ex.: “tenho 55 anos”) ou toque abaixo."
+:"You're included: there are sections for **40+, 50+ and 60+** — protein, bone, balance and strength for each age. Tell me your range (e.g. “I'm 55 years old”) or tap below.",
+[goto("women","Mulheres 40+ · 50+ · 60+","Women 40+ · 50+ · 60+")])}
+if(has("treino","workout","exercicio","exercise","academia","gym","calistenia","calisthenics","musculacao","forca","strength")){
+var md=has("academia","gym")?"gym":has("calistenia","calisthenics")?"cali":
+has("casa","home","garrafa","bottle")?"home":mode;
+mode=md;stopWorkout();renderModeTabs();renderWorkout();
+var li=pt?1:0,exs=MODES[md].ex.map(function(e){var x=exParts(e);
+return "• "+x.name[li]+" — "+x.sets}).join("\n");
+return R("**"+MODES[md][L][0]+"** · "+(pt?"2–3× por semana":"2–3× a week")+"\n"+exs+
+(pt?"\nAqueça 3–5 minutos, movimentos lentos e controlados. Queimação no músculo é normal; dor na articulação, não."
+:"\nWarm up 3–5 minutes, slow controlled movements. Muscle burn is fine; joint pain is not."),
+[{label:pt?"▶ Iniciar treino guiado":"▶ Start guided workout",action:"startWorkout"},
+goto("workout","Ver o treino","See the workout")])}
+if(has("cardapio","menu","7 dias","7-day","seven day","refeicoes da semana")){
+var mt=has("vegano","vegana","vegan")?"vegan":has("tradicional","traditional")?"trad":menuType;
+var dm=raw.match(/(?:dia|day)\s*([1-7])/),day=dm?+dm[1]-1:menuDay;
+menuType=mt;menuDay=day;renderMenuTabs();renderMenu();
+var meals=MENU[mt][day].map(function(mm,i){return "• **"+MEAL_LBL[L][i]+"**: "+mm[pt?1:0]}).join("\n");
+return R((pt?"Cardápio "+(mt==="vegan"?"vegano":"tradicional")+", **dia "+(day+1)+"**:\n"
+:(mt==="vegan"?"Vegan":"Traditional")+" menu, **day "+(day+1)+"**:\n")+meals,
+[goto("menu","Ver os 7 dias","See all 7 days")])}
+if(has("30 dias","30-day","planner","plano de 30")){
+var done=Object.keys(planDone).filter(function(k){return planDone[k]}).length;
+return R(pt?"O **plano de 30 dias** é uma pequena vitória por dia: proteína no café, treino, folhas, água, sono… Você já marcou **"+done+" de 30 dias**. Constância ganha da perfeição."
+:"The **30-day planner** is one small win a day: protein at breakfast, workout, greens, water, sleep… You've marked **"+done+" of 30 days**. Consistency beats perfection.",
+[goto("planner","Abrir o plano de 30 dias","Open the 30-day planner")])}
+if(has("feira","market","onde comprar","where to buy","where can i buy","loja","store")){
+var bestM=null,bestScore=0;
+MARKETS.forEach(function(mk){var score=0;
+normTxt(mk[0]).split(/[^a-z0-9]+/).forEach(function(tok){
+if(tok.length>=4&&raw.indexOf(tok)>=0)score++});
+if(score>bestScore){bestScore=score;bestM=mk}});
+if(bestM&&bestScore>0)return R("📍 **"+bestM[0]+"** — "+bestM[1]+"\n"+(pt?bestM[2]:bestM[3]),
+[goto("markets","Buscar outra região","Search another area")]);
+return R(pt?"Na seção de feiras você busca por cidade, zona ou bairro — tem de **Santana e Santa Terezinha** a capitais, interior, litoral e fora do Brasil (Miami, Nova York, Londres…).\nDica: feira no fim do horário e produtos da estação derrubam a conta."
+:"In the markets section you search by city, zone or neighborhood — from **Santana and Santa Terezinha** in São Paulo to capitals, the coast and abroad (Miami, New York, London…).\nTip: markets near closing time and seasonal produce cut the bill hard.",
+[goto("markets","Achar feiras perto de mim","Find markets near me")])}
+if(has("vegano","vegana","vegan","vegetariano","vegetarian"))
+return R(pt?"**Vegano com a caneta dá, sim** — com planejamento: tofu, tempeh, lentilha, grão-de-bico e proteína de soja em toda refeição, mais **B12**.\nO cardápio vegano de 7 dias já bate a meta de proteína sem nenhum produto animal."
+:"**Vegan on the pen works** — with planning: tofu, tempeh, lentils, chickpeas and soy protein at every meal, plus **B12**.\nThe 7-day vegan menu already hits the protein target with no animal products.",
+[{label:pt?"Ver cardápio vegano":"See the vegan menu",action:"menuVegan"},
+goto("build","Montar meu dia vegano","Build my vegan day")]);
+if(has("organico","organica","organic"))
+return R(pt?"**Orgânico ou comum, os dois funcionam.** Quantidade de proteína e treino importam muito mais.\nCompre orgânico onde mais importa (folhas, morango, tomate) e comum nos de casca grossa (banana, abacate, laranja). Nunca pule a proteína para pagar extras orgânicos."
+:"**Organic or regular, both work.** Protein quantity and training matter far more.\nBuy organic where it matters most (leafy greens, strawberries, tomatoes), conventional for thick-skinned produce (banana, avocado, orange). Never skip protein to afford organic extras.",
+[goto("diets","Ver as dietas","See the diets")]);
+if(has("agua","water","hidrat","hydrat","copo","glass"))
+return R(pt?"O GLP-1 também diminui a sede, então beba **por horário**: meta de **8 copos (≈2 litros)**. Você marcou **"+cupsOn+" de 8** hoje."
+:"GLP-1 blunts thirst too, so drink **on schedule**: goal **8 glasses (≈2 liters)**. You've marked **"+cupsOn+" of 8** today.",
+[goto("planner","Marcar meus copos","Mark my glasses")]);
+if(has("sono","sleep","dormir","bedtime"))
+return R(pt?"Músculo se constrói à noite: com menos de **7 horas**, a fome sobe e a recuperação cai. "+$("sleepTxt").textContent
+:"Muscle is built at night: under **7 hours**, hunger rises and repair drops. "+$("sleepTxt").textContent,
+[goto("planner","Ajustar meu sono","Adjust my sleep")]);
+if(has("depois da caneta","after the pen","parar a caneta","stop the pen","quando parar","when i stop","manutencao","maintenance","peso volta","weight back","rebound","efeito sanfona"))
+return R(pt?"Quem mantém o músculo mantém o peso fora. Depois da caneta, ficam os hábitos: **proteína em toda refeição, força 2–3× por semana, folhas todo dia, sono e água**.\nÉ exatamente isso que o plano de 30 dias treina."
+:"People who keep the muscle keep the weight off. After the pen, the habits stay: **protein at every meal, strength 2–3× a week, greens daily, sleep and water**.\nThat is exactly what the 30-day planner trains.",
+[goto("planner","Plano de 30 dias","30-day planner")]);
+if(has("preco","price","custa","cost","comprar o guia","buy the guide","planos","plans","assinatura","subscription","garantia","guarantee")){
+var pl=PLANS[L].map(function(p){return "• **"+p.name+"** — "+p.amt}).join("\n");
+return R((pt?"Pagamento único, seu para sempre, **sem assinatura**, garantia de 7 dias. Em português e inglês, com este assistente dentro:\n"
+:"One payment, yours forever, **no subscription**, 7-day guarantee. In English and Português, with this assistant inside:\n")+pl,
+[goto("pricing","Ver planos e preços","See plans & prices")])}
+if(has("caloria","kcal","calories"))
+return R(pt?"Seu dia até agora: **"+tot.k+" kcal** · **"+tot.p+"g de proteína** (meta mínima "+goal+"g). Toque nos alimentos para somar na hora — são 146, com calorias e proteína."
+:"Your day so far: **"+tot.k+" kcal** · **"+tot.p+"g of protein** (minimum goal "+goal+"g). Tap foods to add them up live — 146 of them, with calories and protein.",
+[goto("build","Montar meu dia","Build my day")]);
+if(has("proteina","protein"))
+return R(pt?"A regra do guia: **1,6–2,2g de proteína por kg do peso-meta**, em 3–4 refeições, proteína primeiro.\nPela sua calculadora, sua meta mínima hoje é **"+goal+"g**. Me diga seu peso-meta (ex.: “peso-meta 70 kg, qual minha meta?”) que eu calculo na hora."
+:"The guide's rule: **1.6–2.2g of protein per kg of goal weight**, over 3–4 meals, protein first.\nFrom your calculator, today's minimum is **"+goal+"g**. Tell me your goal weight (e.g. “goal weight 70 kg, what's my goal?”) and I'll calculate it.",
+[goto("calc","Calculadora de proteína","Protein calculator")]);
+if(ff)return R(pt?"**"+ff.f.pt+"**: **"+ff.f.p+"g de proteína** · "+ff.f.k+" kcal nessa porção. Quer que entre no seu dia?"
+:"**"+ff.f.en+"**: **"+ff.f.p+"g of protein** · "+ff.f.k+" kcal in that portion. Want it in your day?",
+[{label:pt?"+ Adicionar ao meu dia":"+ Add to my day",action:"addFood",data:ff.i}]);
+return R(pt?"Consigo ajudar com o conteúdo do guia 💪 Experimente:\n• “Qual é minha meta de proteína?”\n• “Estou com enjoo, o que como?”\n• “Monte um dia vegano pra mim”\n• “Quero treino em casa”\n• “Onde compro doce vegano?”\n• “Faltam quantas proteínas hoje?”"
+:"I can help with everything in the guide 💪 Try:\n• “What's my protein goal?”\n• “I feel nauseous, what can I eat?”\n• “Build me a vegan day”\n• “Home workout, please”\n• “Where do I buy vegan sweets?”\n• “How much protein am I missing today?”",
+[goto("calc","Minha meta de proteína","My protein goal"),
+goto("build","Montar meu dia","Build my day"),
+goto("workout","Treino","Workout")])}
 setLang(detectLang());
+/* Tap feedback: ripple from the touch point + a tiny vibration on toggle buttons */
+document.addEventListener("pointerdown",function(e){
+var el=e.target.closest?e.target.closest("button,a.cta"):null;
+if(!el)return;
+try{if(el.matches(".food,.day,.cup,.tab,.lang button")&&navigator.vibrate)navigator.vibrate(8);}catch(err){}
+if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;
+var s=document.createElement("span");s.className="ripple";
+s.style.width=s.style.height=d+"px";
+s.style.left=(e.clientX-r.left-d/2)+"px";s.style.top=(e.clientY-r.top-d/2)+"px";
+el.appendChild(s);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},600);
+});
 </script>
 </body>
 </html>
