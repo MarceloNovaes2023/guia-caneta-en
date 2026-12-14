@@ -641,6 +641,16 @@ section[data-sector]{padding:34px 0 40px}
 .hero .askHero{max-width:100%}
 }
 
+/* Hero photo framing: the raised hand (top of the square photo) must never be
+   cropped. Anchor the crop near the top, and on phones/tablets give the photo
+   a taller frame so the hand, face and plate all fit. */
+.hero img{object-position:50% 14%}
+@media(max-width:860px){
+  .hero img{width:min(100%,560px);height:auto;max-height:none;aspect-ratio:4/3.35;justify-self:center;object-position:50% 16%}
+}
+/* Workout videos are 16:9 — show the whole frame, no top/bottom crop */
+.videoWrap video{aspect-ratio:16/9}
+
 </style>
 </head>
 <body>
