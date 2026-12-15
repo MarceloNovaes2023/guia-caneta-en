@@ -666,6 +666,16 @@ section[data-sector]{padding:34px 0 40px}
 .modeGuide p{margin:0;color:var(--mut);font-size:1.04rem;line-height:1.55}
 #woCue{text-align:center;color:var(--mut);font-size:1.06rem;line-height:1.5;margin:8px auto 4px;max-width:34em}
 @media(max-width:520px){.exList li{flex-direction:column;gap:4px}.exList li>span{text-align:left}}
+
+/* Build-your-day: tapping a group/food must show a result right away */
+.foodSteps{font-weight:900;font-size:1.12rem;color:#007a6e;margin:0 0 14px;line-height:1.5}
+.foodListHead{scroll-margin-top:92px;background:linear-gradient(135deg,#d8ff7a,#8ee000 60%,#65b800);color:#162b00;border-radius:18px;padding:15px 18px;margin:4px 0 14px;font-weight:900;font-size:1.14rem;line-height:1.4;box-shadow:0 12px 26px rgba(142,224,0,.35),inset 0 1px 0 #fff}
+.dayBar{position:fixed;left:50%;top:auto;height:auto;max-height:132px;overflow:hidden;transform:translateX(-50%);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:78;width:min(560px,calc(100vw - 24px));border:2px solid #8ee000;border-radius:26px;padding:14px 22px;min-height:58px;background:#0c2a23;color:#fff;font-weight:800;font-size:1.06rem;line-height:1.35;text-align:center;cursor:pointer;box-shadow:0 18px 40px rgba(12,42,35,.45)}
+.dayBar b{color:#d8ff7a}
+.dayBar[hidden]{display:none}
+.dayBar.pop{animation:dayPop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes dayPop{0%{transform:translateX(-50%) scale(.92)}60%{transform:translateX(-50%) scale(1.04)}100%{transform:translateX(-50%) scale(1)}}
+@media(max-width:520px){.dayBar{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:1rem;padding:12px 16px}}
 </style>
 </head>
 <body>
@@ -731,9 +741,11 @@ section[data-sector]{padding:34px 0 40px}
 
   <section id="build" data-sector="build">
     <h2 data-t="buildH"></h2><p class="sub" data-t="buildSub"></p>
+    <p class="foodSteps" id="foodSteps"></p>
     <p><strong id="foodCount" style="color:var(--lime);font-size:1.15rem"></strong></p>
     <input type="search" id="foodSearch" oninput="renderFoods()">
     <div class="tabs mt" id="foodCats"></div>
+    <div class="foodListHead" id="foodListHead" aria-live="polite"></div>
     <div class="foodGrid" id="foods"></div>
     <div class="stats">
       <div class="stat"><b id="totalProtein">0g</b><span data-t="totalProteinLbl"></span></div>
@@ -865,6 +877,8 @@ section[data-sector]{padding:34px 0 40px}
   <p data-t="disclaimer"></p>
   <p><strong id="footerBrand">GLP-1: Keep Your Muscle</strong> · <span data-t="footerTag"></span></p>
 </div></footer>
+
+<button type="button" class="dayBar" id="dayBar" hidden aria-live="polite" onclick="gotoSector('build');setTimeout(function(){var el=document.getElementById('selectedList');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},80)"></button>
 
 <div class="sectorBack" id="sectorBack" hidden><button type="button" class="cta" onclick="closeSector()" data-t="backSectors">← Setores</button></div>
 
@@ -1328,7 +1342,7 @@ $("sectorGrid").innerHTML=SECTORS.map(function(x){return sectorBtnHtml(x,li,"tog
 function applySector(){document.querySelectorAll("section[data-sector]").forEach(function(el){
 el.classList.toggle("sector-open",el.getAttribute("data-sector")===currentSector)});
 $("sectorBack").hidden=!currentSector;
-renderSectors();}
+renderSectors();if(typeof renderFoodTotal==="function")renderFoodTotal();}
 function openSector(id,scroll){currentSector=id;applySector();
 if(scroll!==false){var first=document.querySelector('section[data-sector="'+id+'"]');
 if(first)setTimeout(function(){first.scrollIntoView({behavior:"smooth"})},40);}}
@@ -1376,8 +1390,11 @@ var FOOD_CATS=[["all","🍽️ All","🍽️ Todos"],["prot","🍗 Protein","�
 function catCount(c){return c==="all"?FOODS.length:FOODS.filter(function(f){return f.cat===c}).length}
 function renderFoodCats(){
 $("foodCats").innerHTML=FOOD_CATS.map(function(c){
-return '<button class="tab'+(foodCat===c[0]?" on":"")+'" onclick="foodCat=\''+c[0]+'\';renderFoods()">'+(lang==="en"?c[1]:c[2])+" ("+catCount(c[0])+")</button>"}).join("");
+return '<button class="tab'+(foodCat===c[0]?" on":"")+'" aria-pressed="'+(foodCat===c[0])+'" onclick="selectFoodCat(\''+c[0]+'\')">'+(lang==="en"?c[1]:c[2])+" ("+catCount(c[0])+")</button>"}).join("");
 $("foodCount").textContent=lang==="en"?FOODS.length+" foods in total — start with protein, then add greens.":FOODS.length+" alimentos no total — comece pela proteína, depois some as folhas.";}
+function selectFoodCat(c){foodCat=c;$("foodSearch").value="";renderFoods();
+var h=$("foodListHead");if(h)setTimeout(function(){h.scrollIntoView({behavior:"smooth",block:"start"})},30);}
+function catLabel(c){for(var i=0;i<FOOD_CATS.length;i++)if(FOOD_CATS[i][0]===c)return lang==="en"?FOOD_CATS[i][1]:FOOD_CATS[i][2];return c}
 function normTxt(x){return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function escHtml(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function renderFoods(){renderFoodCats();
@@ -1385,20 +1402,31 @@ var q=normTxt($("foodSearch").value||"");
 var list=FOODS.map(function(f,i){return{f:f,i:i}}).filter(function(x){
 if(q)return normTxt(x.f.en+" "+x.f.pt).indexOf(q)>=0;
 return foodCat==="all"||x.f.cat===foodCat;});
+var ptH=lang==="pt";
+$("foodSteps").textContent=ptH?"1️⃣ Toque no grupo (Proteínas, Folhas e verduras…)  →  2️⃣ toque no alimento  →  3️⃣ a soma do seu dia aparece na faixa embaixo"
+:"1️⃣ Tap a group (Protein, Leaves & greens…)  →  2️⃣ tap a food  →  3️⃣ your day total appears in the bar below";
+$("foodListHead").textContent=q?(ptH?"🔎 "+list.length+" alimento(s) para \""+$("foodSearch").value.trim()+"\" — toque num alimento para somar no seu dia 👇"
+:"🔎 "+list.length+" food(s) for \""+$("foodSearch").value.trim()+"\" — tap a food to add it to your day 👇")
+:(ptH?"👇 "+catLabel(foodCat)+": "+list.length+" alimentos — toque num alimento para somar no seu dia"
+:"👇 "+catLabel(foodCat)+": "+list.length+" foods — tap a food to add it to your day");
 $("foods").innerHTML=list.map(function(x){var f=x.f,on=!!selected[x.i];
 return '<button class="food'+(on?" on":"")+'" aria-pressed="'+on+'" onclick="toggleFood('+x.i+')">'+(on?"✓ ":"")+escHtml(f[lang])
 +"<small>"+f.p+"g "+(lang==="en"?"protein":"proteína")+" · "+f.k+" kcal</small></button>"}).join("")
-||'<p class="note">'+(lang==="en"?"No food found. Add it below as your own food.":"Alimento não encontrado. Adicione abaixo como seu alimento.")+"</p>";
+||'<p class="note">'+(foodCat==="custom"&&!q?(lang==="en"?"You have not added your own food yet — use “Add your own food” below the totals.":"Você ainda não adicionou alimento seu — use “Adicione seu alimento” abaixo dos totais."):(lang==="en"?"No food found. Add it below as your own food.":"Alimento não encontrado. Adicione abaixo como seu alimento."))+"</p>";
 renderFoodTotal();}
-function toggleFood(i){if(selected[i])delete selected[i];else selected[i]=1;renderFoods()}
-function changeQty(i,d){selected[i]=(selected[i]||0)+d;if(selected[i]<=0)delete selected[i];renderFoods()}
-function clearFoods(){selected={};renderFoods()}
+var lastTap=null,dayBarTimer=null;
+function toggleFood(i){var added=!selected[i];if(selected[i])delete selected[i];else selected[i]=1;
+lastTap={i:i,added:added};renderFoods();
+var bar=$("dayBar");bar.classList.remove("pop");void bar.offsetWidth;bar.classList.add("pop");}
+function changeQty(i,d){selected[i]=(selected[i]||0)+d;if(selected[i]<=0)delete selected[i];lastTap=null;renderFoods()}
+function clearFoods(){selected={};lastTap=null;renderFoods()}
 function addCustomFood(){var name=$("customName").value.trim(),p=parseFloat($("customProtein").value),k=parseFloat($("customKcal").value);
 if(!name||isNaN(p)||isNaN(k)||p<0||k<0){$("customMsg").textContent=lang==="en"?"Fill name, protein and calories to add your food.":"Preencha nome, proteína e calorias para adicionar.";return}
 FOODS.push({cat:"custom",en:name,pt:name,p:Math.round(p),k:Math.round(k)});
-selected[FOODS.length-1]=1;foodCat="custom";$("foodSearch").value="";
+selected[FOODS.length-1]=1;lastTap={i:FOODS.length-1,added:true};foodCat="custom";$("foodSearch").value="";
 $("customName").value="";$("customProtein").value="";$("customKcal").value="";
 $("customMsg").textContent=lang==="en"?"✓ Added to your day.":"✓ Adicionado ao seu dia.";renderFoods();}
+function hasSel(){return Object.keys(selected).length>0}
 function renderFoodTotal(){if(!$("totalProtein"))return;
 var tp=0,tk=0;Object.keys(selected).forEach(function(i){tp+=FOODS[i].p*selected[i];tk+=FOODS[i].k*selected[i]});
 var goal=goalMin(),pct=Math.min(100,Math.round(tp/goal*100));
@@ -1409,6 +1437,14 @@ $("totalTxt").textContent=lang==="en"?tp+"g protein · "+tk+" kcal — goal "+go
 $("feedback").textContent=tp>=goal?(lang==="en"?"🎉 Protein goal hit! That is a muscle-protecting day.":"🎉 Meta de proteína batida! Esse é um dia que protege o músculo.")
 :tp>=goal*0.6?(lang==="en"?"Almost there — one more protein source closes the gap.":"Quase lá — mais uma fonte de proteína fecha a conta.")
 :(lang==="en"?"Tap foods above to build your day. Protein first, greens with it — calories add up as you go.":"Toque nos alimentos acima para montar seu dia. Proteína primeiro, folhas junto — as calorias somam conforme você monta.");
+var bar=$("dayBar");
+if(bar){var showBar=currentSector==="build"&&(hasSel()||!!lastTap);
+bar.hidden=!showBar;
+if(showBar){var pre=lastTap?((lastTap.added?"✓ ":"✕ ")+escHtml(FOODS[lastTap.i][lang])+(lastTap.added?(lang==="pt"?" entrou · ":" added · "):(lang==="pt"?" saiu · ":" removed · "))):"";
+bar.innerHTML=pre+(lang==="pt"?"<b>Seu dia: "+tp+"g de proteína · "+tk+" kcal</b> ("+pct+"% da meta) — toque para ver"
+:"<b>Your day: "+tp+"g protein · "+tk+" kcal</b> ("+pct+"% of goal) — tap to see");
+if(dayBarTimer)clearTimeout(dayBarTimer);
+if(!Object.keys(selected).length)dayBarTimer=setTimeout(function(){lastTap=null;renderFoodTotal()},4500);}}
 var keys=Object.keys(selected);
 $("selectedList").innerHTML=keys.length?keys.map(function(i){var f=FOODS[i],q=selected[i];
 return '<div class="selRow"><span class="grow"><strong>'+escHtml(f[lang])+"</strong><br>"+(f.p*q)+"g "+(lang==="en"?"protein":"proteína")+" · "+(f.k*q)+' kcal</span>'
@@ -1584,7 +1620,7 @@ var b=e.target.closest?e.target.closest(".aiAction"):null;if(!b)return;
 var a=b.getAttribute("data-action"),d=b.getAttribute("data-data");
 if(a==="goto"){aiOpen(false);gotoSector(d)}
 else if(a==="sweets"){aiOpen(false);goSweets()}
-else if(a==="addFood"){var i=+d;selected[i]=(selected[i]||0)+1;renderFoods();var tt=aiTotals();
+else if(a==="addFood"){var i=+d;selected[i]=(selected[i]||0)+1;lastTap=null;renderFoods();var tt=aiTotals();
 aiAddMsg(lang==="pt"?"✓ **"+FOODS[i].pt+"** entrou no seu dia. Agora você está com **"+tt.p+"g de proteína** e "+tt.k+" kcal."
 :"✓ **"+FOODS[i].en+"** is in your day. You're now at **"+tt.p+"g of protein** and "+tt.k+" kcal.",
 "bot",[{label:lang==="pt"?"Ver meu dia":"See my day",action:"goto",data:"build"}])}
@@ -1629,7 +1665,7 @@ return R(pt?"De nada! 💪 Proteína primeiro, força 2–3× por semana — seu
 :"You're welcome! 💪 Protein first, strength 2–3× a week — your muscle thanks you.");
 var ff=aiFindFood(raw);
 if(ff&&has("adiciona","adicione","add ","coloca no meu dia","inclui","put it in my day")){
-selected[ff.i]=(selected[ff.i]||0)+1;renderFoods();var t2=aiTotals();
+selected[ff.i]=(selected[ff.i]||0)+1;lastTap=null;renderFoods();var t2=aiTotals();
 return R(pt?"✓ **"+ff.f.pt+"** entrou no seu dia. Agora: **"+t2.p+"g de proteína** · "+t2.k+" kcal (meta mínima "+goal+"g)."
 :"✓ **"+ff.f.en+"** is in your day. Now: **"+t2.p+"g of protein** · "+t2.k+" kcal (minimum goal "+goal+"g).",
 [goto("build","Ver meu dia","See my day")])}
